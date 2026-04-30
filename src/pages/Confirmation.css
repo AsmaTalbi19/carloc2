@@ -1,0 +1,183 @@
+.confirmation-page {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #1b1b1b, #0a0a0a);
+  padding: 120px 20px 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.conf-container {
+  max-width: 750px;
+  width: 100%;
+}
+
+.conf-card {
+  background: #111;
+  border: 1px solid #222;
+  border-radius: 30px;
+  padding: 50px 40px;
+  text-align: center;
+  box-shadow: 0 0 40px rgba(255, 126, 32, 0.08);
+  animation: fadeInUp 0.6s ease;
+}
+
+/* animation douce */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* check icon */
+.conf-icon {
+  font-size: 3.5rem;
+  margin-bottom: 20px;
+}
+
+/* titre style maquette */
+.conf-card h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.conf-card h1 span {
+  color: #ff7e20;
+}
+
+.conf-subtitle {
+  color: #888;
+  margin-bottom: 35px;
+  font-size: 0.95rem;
+}
+
+/* bloc numéro */
+.conf-ref {
+  background: #1a1a1a;
+  border: 1px solid #222;
+  border-radius: 20px;
+  padding: 20px;
+  margin-bottom: 30px;
+}
+
+.conf-ref span {
+  color: #777;
+  font-size: 0.8rem;
+}
+
+.conf-ref strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 1.6rem;
+  color: #ff7e20;
+  letter-spacing: 2px;
+}
+
+/* details */
+.conf-details {
+  background: #1a1a1a;
+  border-radius: 20px;
+  padding: 20px;
+  margin-bottom: 25px;
+  text-align: left;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #222;
+}
+
+.detail-row:last-child {
+  border-bottom: none;
+}
+
+.detail-row span {
+  color: #888;
+  font-size: 0.9rem;
+}
+
+.detail-row strong {
+  color: #fff;
+}
+
+.total {
+  color: #ff7e20;
+  font-size: 1.1rem;
+}
+
+/* bouton principal (comme paiement) */
+.btn-main {
+  width: 100%;
+  padding: 18px;
+  border-radius: 40px;
+  background: #ff7e20;
+  color: #fff;
+  border: none;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 10px 30px rgba(255, 126, 32, 0.3);
+}
+
+.btn-main:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 40px rgba(255, 126, 32, 0.5);
+}
+
+/* boutons secondaires */
+.conf-actions {
+  display: flex;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.btn-download,
+.btn-back {
+  flex: 1;
+  padding: 14px;
+  border-radius: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-download {
+  background: #1a1a1a;
+  border: 1px solid #333;
+  color: #fff;
+}
+
+.btn-back {
+  background: transparent;
+  border: 1px solid #333;
+  color: #888;
+}
+
+.btn-back:hover {
+  border-color: #ff7e20;
+  color: #fff;
+}
+
+/* responsive */
+@media (max-width: 600px) {
+  .conf-card {
+    padding: 30px 20px;
+  }
+
+  .conf-actions {
+    flex-direction: column;
+  }
+
+  .detail-row {
+    flex-direction: column;
+    gap: 5px;
+  }
+}

@@ -1,0 +1,145 @@
+.payment-page {
+  min-height: 100vh;
+  background: #080808;
+  padding: 60px 20px;
+  color: #fff;
+}
+
+.payment-container {
+  max-width: 1100px;
+  margin: auto;
+}
+
+/* HEADER */
+.payment-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.payment-header h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: 2rem;
+}
+
+.payment-header p {
+  color: #888;
+}
+
+/* GRID */
+.payment-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 25px;
+}
+
+/* SUMMARY */
+.payment-summary {
+  background: #111;
+  border: 1px solid #222;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.summary-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.res-id {
+  color: #ff7e20;
+  font-size: 0.8rem;
+}
+
+.summary-car {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.summary-car img {
+  width: 80px;
+  border-radius: 10px;
+}
+
+.summary-total strong {
+  color: #ff7e20;
+  font-size: 1.4rem;
+}
+
+/* FORM */
+.payment-form {
+  background: #111;
+  border: 1px solid #222;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+/* METHODS */
+.methods-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.method-card {
+  padding: 14px;
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 12px;
+  cursor: pointer;
+  text-align: center;
+  color: #aaa;
+  transition: 0.3s;
+}
+
+.method-card.active {
+  border-color: #ff7e20;
+  background: rgba(255,126,32,0.1);
+  color: #fff;
+}
+
+/* CARD */
+.card-form input {
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #333;
+  background: #1a1a1a;
+  color: white;
+}
+
+.form-row {
+  display: flex;
+  gap: 10px;
+}
+
+/* INFO */
+.info-box {
+  background: #1a1a1a;
+  padding: 15px;
+  border-radius: 10px;
+  color: #ccc;
+}
+
+/* BUTTON */
+.btn-pay {
+  width: 100%;
+  margin-top: 20px;
+  padding: 14px;
+  border-radius: 30px;
+  background: #ff7e20;
+  border: none;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* MOBILE */
+@media (max-width: 900px) {
+  .payment-grid {
+    grid-template-columns: 1fr;
+  }
+}

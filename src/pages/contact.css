@@ -1,0 +1,119 @@
+
+/* ================= PANEL ================= */
+.contact-panel {
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  width: 40%;
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(255, 102, 0, 0.25);
+}
+
+/* ================= TITRE ================= */
+.contact-title {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.contact-title h2 {
+  color: #ff6600;
+  margin: 0;
+}
+
+.contact-title h3 {
+  color: #ffffff;
+  margin: 0;
+}
+
+/* ================= FORM ================= */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contact-form label {
+  font-weight: bold;
+  color: #fff;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #333;
+  background-color: #111;
+  color: #fff;
+  outline: none;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+  border-color: #ff6600;
+}
+
+/* ================= TEXTAREA ================= */
+.contact-form textarea {
+  min-height: 90px;
+  resize: none;
+}
+
+/* ================= BOUTON RETOUR ================= */
+.back-button {
+  background: #ff6600;
+  color: #fff;
+  font-weight: bold;
+  border: none;
+  padding: 6px 12px;
+  font-size: 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-bottom: 20px;
+  transition: 0.2s;
+}
+
+.back-button:hover {
+  background: #e65c00;
+  transform: scale(1.05);
+}
+
+/* ================= BOUTON ENVOYER ================= */
+.send-btn {
+  padding: 12px;
+  background: #ff6600;
+  color: #fff;
+  font-weight: bold;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.send-btn:hover {
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+
+/* ================= INFO CONTACT ================= */
+.contact-info {
+  margin-top: 20px;
+  text-align: center;
+  border-top: 1px solid #444;
+  padding-top: 10px;
+}
+
+/* ================= MODE CLAIR (OPTION) ================= */
+body.light {
+  background: #f5f5f5;
+  color: #000;
+}
+
+body.dark {
+  background: #000;
+  color: #fff;
+}
