@@ -4,10 +4,58 @@
    PAS DE :root ICI — on hérite du thème global
    ========================================= */
 
+/* ----- NAVBAR ----- */
+.payment-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--bg-2);
+  border-bottom: 1px solid var(--border-2);
+  backdrop-filter: blur(8px);
+  padding: 12px 20px;
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-logo img {
+  height: 40px;
+  width: auto;
+  display: block;
+}
+
+.nav-back-btn {
+  background: var(--bg-3);
+  border: 1px solid var(--border-2);
+  color: var(--text);
+  padding: 8px 18px;
+  border-radius: 40px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-back-btn:hover {
+  background: var(--orange-bg);
+  border-color: var(--orange);
+  color: var(--orange);
+  transform: translateX(-2px);
+}
+
+/* ----- PAGE CONTENT (décallé pour ne pas être collé à la navbar) ----- */
 .payment-page {
   min-height: 100vh;
   background: var(--bg);
-  padding: 60px 20px;
+  padding: 40px 20px 60px;
   color: var(--text);
   font-family: 'DM Sans', sans-serif;
 }
@@ -167,6 +215,36 @@
 .form-row { display: flex; gap: 10px; }
 .form-row .form-group { flex: 1; }
 
+/* ERROR STYLES */
+.form-group input.error-input,
+.card-form input.error-input {
+  border-color: #ef4444;
+  background-color: rgba(239, 68, 68, 0.05);
+}
+.error-message {
+  font-size: 0.7rem;
+  color: #ef4444;
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+/* CHECKBOX LABEL */
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 0.8rem;
+  color: var(--text-2);
+  cursor: pointer;
+}
+.checkbox-label input {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: var(--orange);
+}
+
 /* INFO BOX */
 .info-box {
   background: var(--bg-3);
@@ -189,7 +267,7 @@
   box-shadow: 0 8px 28px var(--orange-glow);
   transition: all 0.3s;
 }
-.btn-pay:hover { transform: translateY(-3px); background: var(--orange-dark); box-shadow: 0 14px 36px var(--orange-glow); }
+.btn-pay:hover:not(:disabled) { transform: translateY(-3px); background: var(--orange-dark); box-shadow: 0 14px 36px var(--orange-glow); }
 .btn-pay:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
 
 /* LOADING */
@@ -210,4 +288,6 @@
 @media (max-width: 900px) {
   .payment-grid { grid-template-columns: 1fr; }
   .payment-page { padding: 30px 16px; }
+  .nav-container { flex-direction: column; gap: 12px; }
+  .nav-back-btn { width: 100%; justify-content: center; }
 }

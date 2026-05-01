@@ -444,66 +444,179 @@ function CustomCalendar({ startDate, endDate, onStartChange, onEndChange, onClos
 /* ============================================================
    HISTORIQUE MODAL
    ============================================================ */
+/* ============================================================
+   HISTORIQUE MODAL - DESIGN MODERNE & ÉLÉGANT
+   ============================================================ */
 function HistoriqueModal({ onClose, darkMode }) {
   const [visible, setVisible] = useState(false);
   const [filter, setFilter] = useState("toutes");
-  useEffect(() => { setTimeout(()=>setVisible(true), 10); }, []);
-  const close = () => { setVisible(false); setTimeout(onClose, 380); };
-  const filtered = filter==="toutes" ? SAMPLE_HISTORY : SAMPLE_HISTORY.filter(r=>r.statut===filter);
+  
+  useEffect(() => { 
+    setTimeout(() => setVisible(true), 10); 
+  }, []);
+  
+  const close = () => { 
+    setVisible(false); 
+    setTimeout(onClose, 380); 
+  };
+  
+  const filtered = filter === "toutes" 
+    ? SAMPLE_HISTORY 
+    : SAMPLE_HISTORY.filter(r => r.statut === filter);
+
+  // Helper pour formater les dates en français lisible
+  const formatDateFrench = (dateStr) => {
+    if (!dateStr) return "";
+    const [day, month, year] = dateStr.split("/");
+    const months = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+    return `${parseInt(day)} ${months[parseInt(month) - 1]} ${year}`;
+  };
+
+  // Calculer le nombre de jours entre deux dates
+  const getDaysCount = (start, end) => {
+    const parseDate = (str) => {
+      const [d, m, y] = str.split("/");
+      return new Date(y, m - 1, d);
+    };
+    const diff = Math.round((parseDate(end) - parseDate(start)) / 86400000);
+    return diff > 0 ? diff : 0;
+  };
 
   return (
-    <div className={`hist-overlay${visible?" hist-overlay-visible":""}`} onClick={close}>
-      <div className={`hist-modal${visible?" hist-modal-visible":""}`} onClick={e=>e.stopPropagation()}>
+    <div className={`hist-overlay${visible ? " hist-overlay-visible" : ""}`} onClick={close}>
+      <div className={`hist-modal${visible ? " hist-modal-visible" : ""}`} onClick={e => e.stopPropagation()}>
         <div className="hist-header">
           <div className="hist-header-left">
             <span className="hist-header-icon">📅</span>
             <div>
-              <h2>Historique</h2>
-              <span>{SAMPLE_HISTORY.length} réservation{SAMPLE_HISTORY.length>1?"s":""}</span>
+              <h2>Historique des réservations</h2>
+              <span>{SAMPLE_HISTORY.length} réservation{SAMPLE_HISTORY.length > 1 ? "s" : ""}</span>
             </div>
           </div>
           <button className="hist-close" onClick={close}>✕</button>
         </div>
+
         <div className="hist-filters">
-          {["toutes","confirmée","en cours","terminée","annulée"].map(f=>(
-            <button key={f} className={filter===f?"hf-btn hf-active":"hf-btn"} onClick={()=>setFilter(f)}
-              style={filter===f&&f!=="toutes"?{background:STATUT_COLOR[f],borderColor:STATUT_COLOR[f],color:"#fff"}:{}}>
-              {f.charAt(0).toUpperCase()+f.slice(1)}
+          {["toutes", "confirmée", "en cours", "terminée", "annulée"].map(f => (
+            <button 
+              key={f} 
+              className={`hf-btn ${filter === f ? "hf-active" : ""}`} 
+              onClick={() => setFilter(f)}
+              style={filter === f && f !== "toutes" ? {
+                background: STATUT_COLOR[f],
+                borderColor: STATUT_COLOR[f],
+                color: "#fff"
+              } : {}}
+            >
+              {f === "toutes" ? "Toutes" : f.charAt(0).toUpperCase() + f.slice(1)}
             </button>
           ))}
         </div>
+
         <div className="hist-list">
-          {filtered.length===0 && <div className="hist-empty">Aucune réservation trouvée.</div>}
-          {filtered.map((r,i)=>(
-            <div className="hist-card" key={i} style={{animationDelay:`${i*0.08}s`}}>
-              <div className="hc-img-wrap">
-                <img src={r.img} alt={r.car} />
-                <div className="hc-statut" style={{background:STATUT_BG[r.statut],color:STATUT_COLOR[r.statut],border:`1px solid ${STATUT_COLOR[r.statut]}`}}>
-                  {r.statut.charAt(0).toUpperCase()+r.statut.slice(1)}
-                </div>
-              </div>
-              <div className="hc-body">
-                <div className="hc-top">
-                  <div>
-                    <div className="hc-brand">{r.brand}</div>
-                    <div className="hc-name">{r.car}</div>
-                  </div>
-                  <div className="hc-id">#{r.id}</div>
-                </div>
-                <div className="hc-grid">
-                  <div className="hc-info"><span>📅</span><div><label>Période</label><span>{r.start} → {r.end}</span></div></div>
-                  <div className="hc-info"><span>💰</span><div><label>Total</label><span>{r.price.toLocaleString()} DA</span></div></div>
-                  <div className="hc-info"><span>⛽</span><div><label>Carburant</label><span>{r.fuel}</span></div></div>
-                  <div className="hc-info"><span>👤</span><div><label>Utilisateur</label><span>{r.user}</span></div></div>
-                  <div className="hc-info"><span>📍</span><div><label>Prise / Retour</label><span>{r.lieu_prise} · {r.lieu_retour}</span></div></div>
-                  {r.rating>0 && <div className="hc-info"><span>⭐</span><div><label>Avis</label><span>{"★".repeat(r.rating)} — {r.comment}</span></div></div>}
-                </div>
-              </div>
+          {filtered.length === 0 && (
+            <div className="hist-empty">
+              <span>🚗</span>
+              <p>Aucune réservation trouvée</p>
             </div>
-          ))}
+          )}
+          
+          {filtered.map((r, i) => {
+            const daysCount = getDaysCount(r.start, r.end);
+            const dailyPrice = Math.round(r.price / daysCount);
+            
+            return (
+              <div 
+                className="hist-card" 
+                key={r.id} 
+                style={{ animationDelay: `${i * 0.05}s` }}
+              >
+                {/* Image de la voiture */}
+                <div className="hc-image">
+                  <img src={r.img} alt={r.car} loading="lazy" />
+                  <div className="hc-statut" style={{
+                    background: STATUT_BG[r.statut],
+                    color: STATUT_COLOR[r.statut],
+                    border: `1px solid ${STATUT_COLOR[r.statut]}`
+                  }}>
+                    {r.statut.charAt(0).toUpperCase() + r.statut.slice(1)}
+                  </div>
+                </div>
+
+                {/* Contenu principal */}
+                <div className="hc-content">
+                  <div className="hc-header">
+                    <div className="hc-title">
+                      <span className="hc-brand">{r.brand}</span>
+                      <h3 className="hc-name">{r.car}</h3>
+                    </div>
+                    <div className="hc-id">#{r.id}</div>
+                  </div>
+
+                  {/* Dates de réservation - mises en avant */}
+                  <div className="hc-dates">
+                    <div className="hc-date-range">
+                      <div className="hc-date-item">
+                        <span className="date-icon">📅</span>
+                        <div>
+                          <span className="date-label">Début</span>
+                          <strong className="date-value">{formatDateFrench(r.start)}</strong>
+                        </div>
+                      </div>
+                      <span className="date-arrow">→</span>
+                      <div className="hc-date-item">
+                        <span className="date-icon">🏁</span>
+                        <div>
+                          <span className="date-label">Fin</span>
+                          <strong className="date-value">{formatDateFrench(r.end)}</strong>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="hc-duration">
+                      <span className="duration-badge">
+                        📆 {daysCount} jour{daysCount > 1 ? "s" : ""}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Détails supplémentaires */}
+                  <div className="hc-details">
+                    <div className="hc-detail-item">
+                      <span>⛽</span>
+                      <span>{r.fuel}</span>
+                    </div>
+                    <div className="hc-detail-item">
+                      <span>💰</span>
+                      <span>{dailyPrice.toLocaleString()} DA/jour</span>
+                    </div>
+                    <div className="hc-detail-item">
+                      <span>💵</span>
+                      <span><strong>{r.price.toLocaleString()} DA</strong> total</span>
+                    </div>
+                    <div className="hc-detail-item">
+                      <span>📍</span>
+                      <span>{r.lieu_prise}</span>
+                    </div>
+                  </div>
+
+                  {/* Avis si présent */}
+                  {r.rating > 0 && r.comment && (
+                    <div className="hc-review">
+                      <div className="hc-stars">
+                        {"★".repeat(r.rating)}
+                        <span style={{ opacity: 0.3 }}>{"★".repeat(5 - r.rating)}</span>
+                      </div>
+                      <p className="hc-comment">"{r.comment}"</p>
+                    </div>
+                  )}
+                </div>
+              </div>
+            );
+          })}
         </div>
+
         <div className="hist-footer">
-        
+          <button className="hist-close-btn" onClick={close}>Fermer</button>
         </div>
       </div>
     </div>
@@ -1128,10 +1241,21 @@ export default function Home() {
       <section className="contact-section">
         <div className="contact-card">
           <div className="contact-info">
-            <div className="contact-logo">◆ CARLOC</div>
+         <div className="contact-logo">
+  <img
+    src={darkMode ? logoDark : logoLight}
+    alt="CARLOC"
+    style={{
+      height: "65px",
+      width: "auto",
+      objectFit: "contain",
+      cursor: "pointer"
+    }}
+  />
+</div>
             <h3>Contact & Support</h3>
             <div className="contact-items">
-              {[["📍","Béjaïa, Bougie, Algérie"],["📞","+213 6 00 00 00 00"],["📧","contact@carloc.dz"],["🕐","Lun–Sam · 8h–20h"]].map(([ic,txt],i)=>(
+              {[["📍","Béjaïa, Bougie, Algérie"],["📞","+213 7 94 63 61 56"],["📧","contact@carloc.dz"],["🕐","Lun–Sam · 8h–20h"]].map(([ic,txt],i)=>(
                 <div className="contact-item" key={i}><span>{ic}</span><span>{txt}</span></div>
               ))}
             </div>

@@ -65,7 +65,7 @@ export default function Reservation() {
     if (car && days) {
       let base = car.price * days;
       if (form.conducteurSupplementaire) base += 500 * days;
-      if (form.siegeAuto) base += 1000;
+      if (form.siegeAuto ) base += 1000;
       if (form.assurancePremium) base += 800 * days;
       setTotal(base);
     }
@@ -286,9 +286,9 @@ useEffect(() => {
             </div>
             <div className="res-options">
               {[
-                { name:"conducteurSupplementaire", label:"Conducteur supplémentaire", price:"+500 DA/jour" },
-                { name:"siegeAuto", label:"Siège auto bébé", price:"+1 000 DA" },
-                { name:"assurancePremium", label:"Assurance premium", price:"+800 DA/jour" },
+                { name:"conducteurSupplementaire", label:"Conducteur supplémentaire", price:"+1500 DA/jour" },
+                { name:"siegeAuto", label:"Siège auto enfant", price:"+1 000 DA" },
+                { name:"assurancePremium", label:"Assurance premium", price:"+2500 DA/jour" },
               ].map(opt => (
                 <label key={opt.name} className={`res-opt${form[opt.name]?" res-opt-on":""}`}>
                   <div className="res-opt-left">
