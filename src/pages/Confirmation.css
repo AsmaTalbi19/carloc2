@@ -1,10 +1,17 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+/* =========================================
+   PAS DE :root ICI — on hérite du thème global
+   ========================================= */
+
 .confirmation-page {
   min-height: 100vh;
-  background: radial-gradient(circle at top, #1b1b1b, #0a0a0a);
-  padding: 120px 20px 60px;
+  background: var(--bg);
+  padding: 80px 20px 60px;
   display: flex;
   align-items: center;
   justify-content: center;
+  font-family: 'DM Sans', sans-serif;
 }
 
 .conf-container {
@@ -13,171 +20,164 @@
 }
 
 .conf-card {
-  background: #111;
-  border: 1px solid #222;
+  background: var(--bg-2);
+  border: 1px solid var(--border-2);
   border-radius: 30px;
   padding: 50px 40px;
   text-align: center;
-  box-shadow: 0 0 40px rgba(255, 126, 32, 0.08);
+  box-shadow: 0 0 40px var(--orange-glow);
   animation: fadeInUp 0.6s ease;
 }
 
-/* animation douce */
 @keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(40px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
-/* check icon */
 .conf-icon {
   font-size: 3.5rem;
   margin-bottom: 20px;
 }
 
-/* titre style maquette */
 .conf-card h1 {
+  font-family: 'Syne', sans-serif;
   font-size: 2.2rem;
   font-weight: 700;
+  color: var(--text);
   margin-bottom: 10px;
 }
 
-.conf-card h1 span {
-  color: #ff7e20;
-}
+.conf-card h1 span { color: var(--orange); }
 
 .conf-subtitle {
-  color: #888;
+  color: var(--text-2);
   margin-bottom: 35px;
   font-size: 0.95rem;
 }
 
-/* bloc numéro */
+/* BLOC NUMÉRO */
 .conf-ref {
-  background: #1a1a1a;
-  border: 1px solid #222;
+  background: var(--bg-3);
+  border: 1px solid var(--border-2);
   border-radius: 20px;
   padding: 20px;
   margin-bottom: 30px;
 }
-
-.conf-ref span {
-  color: #777;
-  font-size: 0.8rem;
-}
-
+.conf-ref span  { color: var(--text-3); font-size: 0.8rem; }
 .conf-ref strong {
-  display: block;
-  margin-top: 8px;
-  font-size: 1.6rem;
-  color: #ff7e20;
-  letter-spacing: 2px;
+  display: block; margin-top: 8px;
+  font-size: 1.6rem; color: var(--orange); letter-spacing: 2px;
 }
 
-/* details */
+/* DETAILS */
 .conf-details {
-  background: #1a1a1a;
+  background: var(--bg-3);
+  border: 1px solid var(--border);
   border-radius: 20px;
   padding: 20px;
   margin-bottom: 25px;
   text-align: left;
 }
-
 .detail-row {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   padding: 12px 0;
-  border-bottom: 1px solid #222;
+  border-bottom: 1px solid var(--border);
+  gap: 12px;
 }
+.detail-row:last-child { border-bottom: none; }
+.detail-row span   { color: var(--text-2); font-size: 0.88rem; }
+.detail-row strong { color: var(--text); font-weight: 600; text-align: right; }
+.total { color: var(--orange) !important; font-size: 1.1rem; }
 
-.detail-row:last-child {
-  border-bottom: none;
+/* OPTIONS */
+.conf-options {
+  background: var(--bg-3);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin-bottom: 25px;
+  text-align: left;
 }
-
-.detail-row span {
-  color: #888;
-  font-size: 0.9rem;
+.conf-options h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.82rem; font-weight: 800;
+  color: var(--orange);
+  text-transform: uppercase; letter-spacing: 1.5px;
+  margin-bottom: 12px;
 }
+.conf-options ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.conf-options li { font-size: 0.86rem; color: var(--text-2); }
 
-.detail-row strong {
-  color: #fff;
+/* INFO */
+.conf-info {
+  margin-top: 24px;
+  background: var(--bg-3);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
+.conf-info p { font-size: 0.82rem; color: var(--text-2); line-height: 1.6; text-align: left; }
 
-.total {
-  color: #ff7e20;
-  font-size: 1.1rem;
-}
-
-/* bouton principal (comme paiement) */
-.btn-main {
-  width: 100%;
-  padding: 18px;
-  border-radius: 40px;
-  background: #ff7e20;
-  color: #fff;
-  border: none;
-  font-weight: bold;
-  font-size: 1rem;
-  cursor: pointer;
-  transition: 0.3s;
-  box-shadow: 0 10px 30px rgba(255, 126, 32, 0.3);
-}
-
-.btn-main:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 15px 40px rgba(255, 126, 32, 0.5);
-}
-
-/* boutons secondaires */
+/* ACTIONS */
 .conf-actions {
   display: flex;
   gap: 15px;
   margin-top: 25px;
 }
 
-.btn-download,
-.btn-back {
-  flex: 1;
-  padding: 14px;
-  border-radius: 12px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
 .btn-download {
-  background: #1a1a1a;
-  border: 1px solid #333;
-  color: #fff;
+  flex: 1; padding: 14px;
+  border-radius: 12px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700; font-size: 0.86rem;
+  cursor: pointer;
+  background: var(--bg-3);
+  border: 1px solid var(--border-2);
+  color: var(--text);
+  transition: all 0.25s;
 }
+.btn-download:hover { border-color: var(--orange); color: var(--orange); }
 
 .btn-back {
-  background: transparent;
-  border: 1px solid #333;
-  color: #888;
+  flex: 1; padding: 14px;
+  border-radius: 12px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700; font-size: 0.86rem;
+  cursor: pointer;
+  background: var(--orange);
+  border: none;
+  color: white;
+  transition: all 0.25s;
+  box-shadow: 0 6px 20px var(--orange-glow);
 }
+.btn-back:hover { background: var(--orange-dark); transform: translateY(-2px); }
 
-.btn-back:hover {
-  border-color: #ff7e20;
-  color: #fff;
+/* LOADING */
+.conf-loading {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  background: var(--bg); gap: 20px; color: var(--text-2);
+  font-family: 'DM Sans', sans-serif;
 }
+.spinner {
+  width: 44px; height: 44px;
+  border: 3px solid var(--border-2);
+  border-top-color: var(--orange);
+  border-radius: 50%;
+  animation: spin3 0.8s linear infinite;
+}
+@keyframes spin3 { to { transform: rotate(360deg); } }
 
-/* responsive */
+/* MOBILE */
 @media (max-width: 600px) {
-  .conf-card {
-    padding: 30px 20px;
-  }
-
-  .conf-actions {
-    flex-direction: column;
-  }
-
-  .detail-row {
-    flex-direction: column;
-    gap: 5px;
-  }
+  .conf-card { padding: 30px 20px; }
+  .conf-actions { flex-direction: column; }
+  .detail-row { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .detail-row strong { text-align: left; }
 }

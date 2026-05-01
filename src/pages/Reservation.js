@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Reservation.css";
+import logoLight from "../assets/logo-black.png";
+import logoDark from "../assets/logo-white.png";
 
 /* ---- Stepper commun ---- */
 function Stepper({ current }) {
@@ -44,6 +46,7 @@ export default function Reservation() {
   });
   const [total, setTotal] = useState(0);
   const [errors, setErrors] = useState({});
+  const [darkMode, setDarkMode] = useState(true);
 
   useEffect(() => {
     const savedCar = localStorage.getItem("selectedCar");
@@ -67,7 +70,15 @@ export default function Reservation() {
       setTotal(base);
     }
   }, [car, days, form.conducteurSupplementaire, form.siegeAuto, form.assurancePremium]);
-
+useEffect(() => {
+  document.documentElement.setAttribute(
+    "data-theme",
+    darkMode ? "dark" : "light"
+  );
+}, [darkMode]);
+useEffect(() => {
+  localStorage.setItem("theme", darkMode ? "dark" : "light");
+}, [darkMode]);
   const handle = e => {
     const { name, value, type, checked } = e.target;
     setForm(p => ({ ...p, [name]: type === "checkbox" ? checked : value }));
@@ -116,14 +127,34 @@ export default function Reservation() {
     <div className="res-page">
       {/* NAV */}
       <nav className="res-nav">
-        <img src="/carloc-logo.png" alt="CARLOC" className="res-nav-logo"
-          onError={e=>{e.target.style.display="none";e.target.nextSibling.style.display="block";}}/>
-        <span className="res-nav-logo-txt" style={{display:"none"}}>◆ CARLOC</span>
-        <div className="res-nav-links">
-          <span onClick={()=>navigate("/")}>Accueil</span>
-          <span onClick={()=>navigate("/login")}>Login</span>
-        </div>
-      </nav>
+
+  {/* LOGO CORRIGÉ */}
+  <div
+    className="res-nav-logo"
+    onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+    style={{ cursor: "pointer", display: "flex", alignItems: "center" }}
+  >
+    <img
+      src={darkMode ? logoDark : logoLight}
+      alt="CARLOC"
+      style={{
+        height: "65px",
+        width: "auto",
+        objectFit: "contain",
+        transition: "transform 0.3s ease",
+      }}
+      onMouseOver={(e) => (e.currentTarget.style.transform = "scale(1.05)")}
+      onMouseOut={(e) => (e.currentTarget.style.transform = "scale(1)")}
+    />
+  </div>
+
+  {/* LIENS — TU NE TOUCHE PAS */}
+  <div className="res-nav-links">
+    <span onClick={() => navigate("/")}>Accueil</span>
+    <span onClick={() => navigate("/login")}>Login</span>
+  </div>
+
+</nav>
 
       <div className="res-body">
         <Stepper current={2} />

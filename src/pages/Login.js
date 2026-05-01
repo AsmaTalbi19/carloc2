@@ -1,10 +1,13 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Login.css";
+import logoLight from "../assets/logo-black.png";
+import logoDark from "../assets/logo-white.png";
 
-/* ---- Login Form ---- */
+/* ================= LOGIN FORM ================= */
 function LoginForm({ onSignup, darkMode }) {
   const navigate = useNavigate();
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errorEmail, setErrorEmail] = useState("");
@@ -13,47 +16,71 @@ function LoginForm({ onSignup, darkMode }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+
     let valid = true;
 
     if (!email.endsWith("@gmail.com")) {
-      setErrorEmail("L'adresse email doit se terminer par @gmail.com");
+      setErrorEmail("Email doit se terminer par @gmail.com");
       valid = false;
-    } else { setErrorEmail(""); }
+    } else {
+      setErrorEmail("");
+    }
 
     if (password.length < 8) {
-      setErrorPassword("Le mot de passe doit contenir au moins 8 caractères");
+      setErrorPassword("Mot de passe minimum 8 caractères");
       valid = false;
-    } else { setErrorPassword(""); }
-
-    if (valid) {
-      setLoading(true);
-      setTimeout(() => {
-        setLoading(false);
-        // Redirection admin
-        if (email === "admin@gmail.com") {
-          navigate("/admin");
-        } else {
-          navigate("/");
-        }
-      }, 900);
+    } else {
+      setErrorPassword("");
     }
+
+    if (!valid) return;
+
+    setLoading(true);
+
+    setTimeout(() => {
+      setLoading(false);
+
+      if (email === "admin@gmail.com") {
+        navigate("/admin");
+      } else {
+        navigate("/");
+      }
+    }, 900);
   };
 
   return (
     <form className="login-form" onSubmit={handleSubmit}>
-      <div className="lf-logo">◆ CARLOC</div>
+      
+      {/* LOGO */}
+      <div
+        className="lf-logo"
+        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      >
+        <img
+          src={darkMode ? logoDark : logoLight}
+          alt="CARLOC"
+          style={{
+            height: "70px",
+            width: "auto",
+            cursor: "pointer",
+            transition: "transform 0.3s ease",
+          }}
+          onMouseOver={(e) => (e.currentTarget.style.transform = "scale(1.08)")}
+          onMouseOut={(e) => (e.currentTarget.style.transform = "scale(1)")}
+        />
+      </div>
+
       <h2 className="login-title">Connexion</h2>
-      <p className="login-subtitle">Bienvenue sur votre espace location</p>
+      <p className="login-subtitle">Bienvenue sur CARLOC</p>
 
       <div className="lf-field">
-        <label>Adresse e-mail</label>
+        <label>Email</label>
         <input
           type="email"
           placeholder="email@gmail.com"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className={`login-input${errorEmail ? " input-error" : ""}`}
-          required
+          className={`login-input ${errorEmail ? "input-error" : ""}`}
         />
         {errorEmail && <p className="error-message">{errorEmail}</p>}
       </div>
@@ -62,162 +89,246 @@ function LoginForm({ onSignup, darkMode }) {
         <label>Mot de passe</label>
         <input
           type="password"
-          placeholder="••••••••"
+          placeholder="********"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className={`login-input${errorPassword ? " input-error" : ""}`}
-          required
+          className={`login-input ${errorPassword ? "input-error" : ""}`}
         />
         {errorPassword && <p className="error-message">{errorPassword}</p>}
       </div>
 
-      <a href="#forgot" className="forgot-link">Mot de passe oublié ?</a>
+      <a href="#forgot" className="forgot-link">
+        Mot de passe oublié ?
+      </a>
 
-      <button type="submit" className={`login-button${loading ? " loading" : ""}`} disabled={loading}>
+      <button
+        type="submit"
+        className={`login-button ${loading ? "loading" : ""}`}
+        disabled={loading}
+      >
         {loading ? <span className="spinner" /> : "Se connecter"}
       </button>
 
-      <div className="lf-divider"><span>ou</span></div>
-
-      <div className="login-links">
-        <span>Pas encore de compte ?</span>
-        <a href="#signup" onClick={(e) => { e.preventDefault(); onSignup(); }}>Créer un compte →</a>
+      <div className="lf-divider">
+        <span>ou</span>
       </div>
 
-      <button type="button" className="back-home-btn" onClick={() => navigate("/")}>
-        ← Retour à l'accueil
+      <div className="login-links">
+        <span>Pas de compte ?</span>
+        <a
+          href="#signup"
+          onClick={(e) => {
+            e.preventDefault();
+            onSignup();
+          }}
+        >
+          Créer un compte →
+        </a>
+      </div>
+
+      <button
+        type="button"
+        className="back-home-btn"
+        onClick={() => navigate("/")}
+      >
+        ← Retour accueil
       </button>
     </form>
   );
 }
 
-/* ---- Signup Form ---- */
-function SignupForm({ onBack }) {
+/* ================= SIGNUP FORM ================= */
+function SignupForm({ onBack, darkMode }) {
   const navigate = useNavigate();
-  const [formData, setFormData] = useState({ nom: "", prenom: "", email: "", telephone: "", password: "", confirmPassword: "" });
+
+  const [formData, setFormData] = useState({
+    nom: "",
+    prenom: "",
+    email: "",
+    telephone: "",
+    password: "",
+    confirmPassword: "",
+  });
+
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
+  const handleChange = (e) =>
+    setFormData({ ...formData, [e.target.name]: e.target.value });
 
   const handleSubmit = (e) => {
     e.preventDefault();
+
     const nameRegex = /^[A-Za-zÀ-ÖØ-öø-ÿ\s]+$/;
     const emailRegex = /^[A-Za-z0-9._-]+@gmail\.com$/;
-    const phoneRegex = /^(06|05|07)[0-9]{8}$/;
+    const phoneRegex = /^(05|06|07)[0-9]{8}$/;
 
     if (!nameRegex.test(formData.nom) || !nameRegex.test(formData.prenom))
-      return setError("Nom/Prénom invalide (lettres uniquement)");
+      return setError("Nom / prénom invalide");
+
     if (!emailRegex.test(formData.email))
-      return setError("Email invalide (@gmail.com requis)");
+      return setError("Email invalide (@gmail.com)");
+
     if (!phoneRegex.test(formData.telephone))
-      return setError("Numéro algérien valide requis (05/06/07)");
+      return setError("Numéro algérien invalide");
+
     if (formData.password.length < 8)
-      return setError("Mot de passe trop court (min 8 caractères)");
+      return setError("Mot de passe trop court");
+
     if (formData.password !== formData.confirmPassword)
       return setError("Les mots de passe ne correspondent pas");
 
     setError("");
     setLoading(true);
+
     setTimeout(() => {
       setLoading(false);
-      alert("Inscription réussie ! Vous pouvez maintenant vous connecter.");
+      alert("Compte créé !");
       onBack();
     }, 900);
   };
 
   return (
     <form className="login-form signup-form" onSubmit={handleSubmit}>
-      <div className="lf-logo">◆ CARLOC</div>
+      
+      {/* LOGO */}
+      <div
+        className="lf-logo"
+        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      >
+        <img
+          src={darkMode ? logoDark : logoLight}
+          alt="CARLOC"
+          style={{
+            height: "65px",
+            width: "auto",
+            cursor: "pointer",
+            transition: "transform 0.3s ease",
+          }}
+          onMouseOver={(e) => (e.currentTarget.style.transform = "scale(1.08)")}
+          onMouseOut={(e) => (e.currentTarget.style.transform = "scale(1)")}
+        />
+      </div>
+
       <h2 className="login-title">Inscription</h2>
-      <p className="login-subtitle">Créez votre compte en quelques secondes</p>
+      <p className="login-subtitle">Créer ton compte</p>
 
       <div className="input-row">
         <div className="lf-field">
           <label>Nom</label>
-          <input name="nom" type="text" placeholder="Benali" onChange={handleChange} className="login-input" required />
+          <input name="nom" onChange={handleChange} className="login-input" />
         </div>
+
         <div className="lf-field">
           <label>Prénom</label>
-          <input name="prenom" type="text" placeholder="Ahmed" onChange={handleChange} className="login-input" required />
+          <input name="prenom" onChange={handleChange} className="login-input" />
         </div>
       </div>
 
       <div className="lf-field">
-        <label>Adresse e-mail</label>
-        <input name="email" type="email" placeholder="email@gmail.com" onChange={handleChange} className="login-input" required />
+        <label>Email</label>
+        <input name="email" onChange={handleChange} className="login-input" />
       </div>
 
       <div className="lf-field">
         <label>Téléphone</label>
-        <input name="telephone" type="tel" placeholder="05/06/07XXXXXXXX" onChange={handleChange} className="login-input" required />
+        <input name="telephone" onChange={handleChange} className="login-input" />
       </div>
 
       <div className="lf-field">
         <label>Mot de passe</label>
-        <input name="password" type="password" placeholder="••••••••" onChange={handleChange} className="login-input" required />
+        <input name="password" type="password" onChange={handleChange} className="login-input" />
       </div>
 
       <div className="lf-field">
-        <label>Confirmer le mot de passe</label>
-        <input name="confirmPassword" type="password" placeholder="••••••••" onChange={handleChange} className="login-input" required />
+        <label>Confirmer</label>
+        <input name="confirmPassword" type="password" onChange={handleChange} className="login-input" />
       </div>
 
       {error && <p className="error-message">{error}</p>}
 
-      <button type="submit" className={`login-button${loading ? " loading" : ""}`} disabled={loading}>
-        {loading ? <span className="spinner" /> : "Créer mon compte"}
+      <button className={`login-button ${loading ? "loading" : ""}`}>
+        {loading ? <span className="spinner" /> : "Créer compte"}
       </button>
 
-      <div className="login-links" style={{ justifyContent: "center" }}>
-        <a href="#back" onClick={(e) => { e.preventDefault(); onBack(); }}>← Retour à la connexion</a>
-      </div>
-
-      <button type="button" className="back-home-btn" onClick={() => navigate("/")}>
-        ← Retour à l'accueil
+      <button
+        type="button"
+        className="back-home-btn"
+        onClick={() => navigate("/")}
+      >
+        ← Accueil
       </button>
     </form>
   );
 }
 
-/* ---- Main Login Page ---- */
+/* ================= MAIN ================= */
 export default function Login() {
   const [isLogin, setIsLogin] = useState(true);
+
   const [darkMode, setDarkMode] = useState(
     document.documentElement.getAttribute("data-theme") !== "light"
   );
 
   useEffect(() => {
-    document.documentElement.setAttribute("data-theme", darkMode ? "dark" : "light");
+    document.documentElement.setAttribute(
+      "data-theme",
+      darkMode ? "dark" : "light"
+    );
   }, [darkMode]);
 
   return (
-    <div className={`login-page-wrapper${darkMode ? "" : " login-light"}`}>
+    <div className={`login-page-wrapper ${darkMode ? "" : "login-light"}`}>
       <div className="login-blur-bg" />
 
-      {/* Navbar login */}
-      <nav className="login-nav">
-        <div className="login-nav-logo">◆ CARLOC</div>
-        <div className="login-nav-right">
-          <button className="login-nav-home" onClick={() => window.location.href = "/"}>
-            Accueil
-          </button>
-          {/* Toggle dark/light */}
-          <div className="login-theme-toggle">
-            <span>☀️</span>
-            <div className={`ltt-switch${darkMode ? " ltt-dark" : ""}`} onClick={() => setDarkMode(!darkMode)}>
-              <div className="ltt-thumb" />
-            </div>
-            <span>🌙</span>
-          </div>
-        </div>
-      </nav>
+      {/* NAV */}
+<nav className="login-nav">
+  <div
+    className="login-nav-logo"
+    onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+  >
+    <img
+      src={darkMode ? logoDark : logoLight}
+      alt="CARLOC"
+      style={{
+        height: "65px",
+        width: "auto",
+        cursor: "pointer",
+        transition: "transform 0.3s ease",
+      }}
+      onMouseOver={(e) => (e.currentTarget.style.transform = "scale(1.08)")}
+      onMouseOut={(e) => (e.currentTarget.style.transform = "scale(1)")}
+    />
+  </div>
 
+  <div className="login-nav-right">
+    <button
+      className="login-nav-home"
+      onClick={() => (window.location.href = "/")}
+    >
+      Accueil
+    </button>
+
+    <div className="login-theme-toggle">
+      <span>☀️</span>
+      <div
+        className={`ltt-switch ${darkMode ? "ltt-dark" : ""}`}
+        onClick={() => setDarkMode(!darkMode)}
+      >
+        <div className="ltt-thumb" />
+      </div>
+      <span>🌙</span>
+    </div>
+  </div>
+</nav>
+
+      {/* FORM */}
       <div className="login-card-container">
-        {isLogin
-          ? <LoginForm onSignup={() => setIsLogin(false)} darkMode={darkMode} />
-          : <SignupForm onBack={() => setIsLogin(true)} />
-        }
+        {isLogin ? (
+          <LoginForm darkMode={darkMode} onSignup={() => setIsLogin(false)} />
+        ) : (
+          <SignupForm darkMode={darkMode} onBack={() => setIsLogin(true)} />
+        )}
       </div>
     </div>
   );
