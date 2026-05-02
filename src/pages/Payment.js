@@ -4,7 +4,8 @@ import "./Payment.css";
 import logoLight from "../assets/logo-black.png";
 import logoDark from "../assets/logo-white.png";
 
-/* ---- Stepper (identique) ---- */
+
+/* ---- Stepper ---- */
 function Stepper({ current }) {
   const steps = ["Véhicule", "Réservation", "Paiement", "Confirmation"];
   return (
@@ -31,70 +32,68 @@ function Stepper({ current }) {
   );
 }
 
-/* ---- Composant Navbar ---- */
-function Navbar() {
+/* ---- Navbar ---- */
+function Navbar({ darkMode, onToggle }) {
   const navigate = useNavigate();
-  const [isDark, setIsDark] = useState(false);
-
-  useEffect(() => {
-    // Détecte le thème actuel (classe 'dark' sur le body ou html)
-    const checkTheme = () => {
-      const darkMode = document.body.classList.contains("dark") ||
-                       document.documentElement.classList.contains("dark");
-      setIsDark(darkMode);
-    };
-
-    checkTheme();
-
-    // Observer les changements de classe sur le body (pour le toggle de thème)
-    const observer = new MutationObserver(checkTheme);
-    observer.observe(document.body, { attributes: true, attributeFilter: ["class"] });
-
-    return () => observer.disconnect();
-  }, []);
-
-  const logoSrc = isDark ? logoDark : logoLight;
-
   return (
     <nav className="payment-navbar">
       <div className="nav-container">
         <div className="nav-logo">
-          <img src={logoSrc} alt="Logo" />
+          <img
+            src={darkMode ? logoDark : logoLight}
+            alt="CARLOC"
+            style={{ height: "65px", width: "auto" }}
+          />
         </div>
-        <button className="nav-back-btn" onClick={() => navigate("/reservation")}>
-          ← Retour à la réservation
-        </button>
+        <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
+          <button className="nav-back-btn" onClick={() => navigate("/reservation")}>
+            ← Retour à la réservation
+          </button>
+          <button
+            className="nav-back-btn"
+            onClick={onToggle}
+            title={darkMode ? "Mode clair" : "Mode sombre"}
+          >
+            {darkMode ? "☀ Clair" : "🌙 Sombre"}
+          </button>
+        </div>
       </div>
     </nav>
   );
 }
 
+/* ---- Payment ---- */
 export default function Payment() {
   const navigate = useNavigate();
   const [reservation, setReservation] = useState(null);
-
   const [paymentMethod, setPaymentMethod] = useState("ccp");
-
-  const [cardInfo, setCardInfo] = useState({
-    number: "",
-    expiry: "",
-    cvv: "",
-    name: "",
-  });
-
-  // Validation errors
-  const [errors, setErrors] = useState({
-    number: "",
-    expiry: "",
-    cvv: "",
-    name: "",
-  });
-
-  // Additional checkboxes for CCP and Cash
+  const [cardInfo, setCardInfo] = useState({ number: "", expiry: "", cvv: "", name: "" });
+  const [errors, setErrors] = useState({ number: "", expiry: "", cvv: "", name: "" });
   const [ccpConfirmed, setCcpConfirmed] = useState(false);
   const [cashConfirmed, setCashConfirmed] = useState(false);
-
   const [loading, setLoading] = useState(false);
+
+  /* ─── Thème synchronisé avec localStorage ─── */
+  const [darkMode, setDarkMode] = useState(() => {
+    const saved = localStorage.getItem("theme");
+    if (saved) return saved === "dark";
+    return window.matchMedia("(prefers-color-scheme: dark)").matches;
+  });
+
+  /* Applique data-theme sur <html> */
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", darkMode ? "dark" : "light");
+    localStorage.setItem("theme", darkMode ? "dark" : "light");
+  }, [darkMode]);
+
+  /* Écoute les changements depuis d'autres onglets */
+  useEffect(() => {
+    const onStorage = (e) => {
+      if (e.key === "theme") setDarkMode(e.newValue === "dark");
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
 
   useEffect(() => {
     const saved = localStorage.getItem("currentReservation");
@@ -105,46 +104,37 @@ export default function Payment() {
     }
   }, [navigate]);
 
-  // Validation functions
-  const validateCardNumber = (value) => {
-    const digits = value.replace(/\s/g, "");
-    if (!digits) return "Numéro de carte requis";
-    if (!/^\d{16}$/.test(digits)) return "16 chiffres requis";
+  /* ─── Validation ─── */
+  const validateCardNumber = (v) => {
+    const d = v.replace(/\s/g, "");
+    if (!d) return "Numéro de carte requis";
+    if (!/^\d{16}$/.test(d)) return "16 chiffres requis";
+    return "";
+  };
+  const validateExpiry = (v) => {
+    if (!v) return "Date d'expiration requise";
+    if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(v)) return "Format MM/AA (ex: 12/28)";
+    const [month, year] = v.split("/");
+    const cy = new Date().getFullYear() % 100;
+    const cm = new Date().getMonth() + 1;
+    if (parseInt(year) < cy || (parseInt(year) === cy && parseInt(month) < cm)) return "Carte expirée";
+    return "";
+  };
+  const validateCVV = (v) => {
+    if (!v) return "CVV requis";
+    if (!/^\d{3}$/.test(v)) return "3 chiffres requis";
+    return "";
+  };
+  const validateName = (v) => {
+    if (!v) return "Nom requis";
+    if (!/^[a-zA-ZÀ-ÿ\s]{3,}$/.test(v)) return "Min 3 lettres";
     return "";
   };
 
-  const validateExpiry = (value) => {
-    if (!value) return "Date d'expiration requise";
-    if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(value)) return "Format MM/AA (ex: 12/28)";
-    const [month, year] = value.split("/");
-    const currentYear = new Date().getFullYear() % 100;
-    const currentMonth = new Date().getMonth() + 1;
-    const expYear = parseInt(year, 10);
-    const expMonth = parseInt(month, 10);
-    if (expYear < currentYear || (expYear === currentYear && expMonth < currentMonth)) {
-      return "Carte expirée";
-    }
-    return "";
-  };
-
-  const validateCVV = (value) => {
-    if (!value) return "CVV requis";
-    if (!/^\d{3}$/.test(value)) return "3 chiffres requis";
-    return "";
-  };
-
-  const validateName = (value) => {
-    if (!value) return "Nom requis";
-    if (!/^[a-zA-Z\s]{3,}$/.test(value)) return "Min 3 lettres et espaces";
-    return "";
-  };
-
-  // Real-time validation on change
   const handleCardChange = (e) => {
     const { name, value } = e.target;
     let formatted = value;
     let error = "";
-
     if (name === "number") {
       formatted = value.replace(/\s/g, "").replace(/(\d{4})/g, "$1 ").trim();
       error = validateCardNumber(formatted);
@@ -160,48 +150,27 @@ export default function Payment() {
     if (name === "name") {
       error = validateName(value);
     }
-
-    setCardInfo((prev) => ({ ...prev, [name]: formatted }));
-    setErrors((prev) => ({ ...prev, [name]: error }));
+    setCardInfo((p) => ({ ...p, [name]: formatted }));
+    setErrors((p) => ({ ...p, [name]: error }));
   };
 
-  // On blur
   const handleCardBlur = (e) => {
     const { name, value } = e.target;
-    let error = "";
-    if (name === "number") error = validateCardNumber(value);
-    if (name === "expiry") error = validateExpiry(value);
-    if (name === "cvv") error = validateCVV(value);
-    if (name === "name") error = validateName(value);
-    setErrors((prev) => ({ ...prev, [name]: error }));
+    const fns = { number: validateCardNumber, expiry: validateExpiry, cvv: validateCVV, name: validateName };
+    setErrors((p) => ({ ...p, [name]: fns[name](value) }));
   };
 
-  // Check if card form is valid
-  const isCardValid = () => {
-    return (
-      validateCardNumber(cardInfo.number) === "" &&
-      validateExpiry(cardInfo.expiry) === "" &&
-      validateCVV(cardInfo.cvv) === "" &&
-      validateName(cardInfo.name) === ""
-    );
-  };
+  const isCardValid = () =>
+    validateCardNumber(cardInfo.number) === "" &&
+    validateExpiry(cardInfo.expiry) === "" &&
+    validateCVV(cardInfo.cvv) === "" &&
+    validateName(cardInfo.name) === "";
 
-  // Global validation before payment
   const isPaymentValid = () => {
     if (!reservation) return false;
-
-    if (paymentMethod === "cib" || paymentMethod === "edahabia") {
-      return isCardValid();
-    }
-
-    if (paymentMethod === "ccp") {
-      return ccpConfirmed;
-    }
-
-    if (paymentMethod === "cash") {
-      return cashConfirmed;
-    }
-
+    if (paymentMethod === "cib" || paymentMethod === "edahabia") return isCardValid();
+    if (paymentMethod === "ccp") return ccpConfirmed;
+    if (paymentMethod === "cash") return cashConfirmed;
     return false;
   };
 
@@ -217,9 +186,7 @@ export default function Payment() {
       }
       return;
     }
-
     setLoading(true);
-
     setTimeout(() => {
       const paymentData = {
         ...reservation,
@@ -228,10 +195,8 @@ export default function Payment() {
         paymentMethod,
         status: "payé",
       };
-
       localStorage.setItem("confirmedReservation", JSON.stringify(paymentData));
       localStorage.removeItem("currentReservation");
-
       setLoading(false);
       navigate("/confirmation");
     }, 2000);
@@ -240,7 +205,7 @@ export default function Payment() {
   if (!reservation) {
     return (
       <div className="payment-loading">
-        <div className="spinner"></div>
+        <div className="spinner" />
         <p>Chargement...</p>
       </div>
     );
@@ -248,7 +213,7 @@ export default function Payment() {
 
   return (
     <>
-      <Navbar />
+      <Navbar darkMode={darkMode} onToggle={() => setDarkMode((d) => !d)} />
       <div className="payment-page">
         <div className="payment-container">
           <Stepper current={3} />
@@ -259,13 +224,12 @@ export default function Payment() {
           </div>
 
           <div className="payment-grid">
-            {/* RECAP */}
+            {/* ── RECAP ── */}
             <div className="payment-summary">
               <div className="summary-header">
                 <h3>Récapitulatif</h3>
                 <span className="res-id">{reservation.reservationId}</span>
               </div>
-
               <div className="summary-car">
                 <img src={reservation.car.img} alt={reservation.car.name} />
                 <div>
@@ -273,116 +237,81 @@ export default function Payment() {
                   <p>{reservation.car.brand}</p>
                 </div>
               </div>
-
               <div className="summary-dates">
                 <div>📅 {reservation.dates.start} → {reservation.dates.end}</div>
                 <div>📍 Béjaïa Centre</div>
               </div>
-
               <div className="summary-total">
                 <span>Total à payer</span>
                 <strong>{reservation.total.toLocaleString()} DA</strong>
               </div>
-
               <div className="security-badge">🔒 Paiement sécurisé</div>
             </div>
 
-            {/* FORM */}
+            {/* ── FORM ── */}
             <div className="payment-form">
-              {/* METHODS */}
+              {/* Méthodes */}
               <div className="methods-grid">
-                <div
-                  className={`method-card ${paymentMethod === "ccp" ? "active" : ""}`}
-                  onClick={() => {
-                    setPaymentMethod("ccp");
-                    setCcpConfirmed(false);
-                  }}
-                >
-                  🏦 CCP / Virement
-                </div>
-                <div
-                  className={`method-card ${paymentMethod === "edahabia" ? "active" : ""}`}
-                  onClick={() => {
-                    setPaymentMethod("edahabia");
-                    setCashConfirmed(false);
-                  }}
-                >
-                  💳 EDAHABIA
-                </div>
-                <div
-                  className={`method-card ${paymentMethod === "cib" ? "active" : ""}`}
-                  onClick={() => {
-                    setPaymentMethod("cib");
-                    setCashConfirmed(false);
-                  }}
-                >
-                  💳 Carte CIB
-                </div>
-                <div
-                  className={`method-card ${paymentMethod === "cash" ? "active" : ""}`}
-                  onClick={() => {
-                    setPaymentMethod("cash");
-                    setCcpConfirmed(false);
-                  }}
-                >
-                  💵 Espèces
-                </div>
+                {[
+                  { id: "ccp",       label: "🏦 CCP / Virement" },
+                  { id: "edahabia", label: "💳 EDAHABIA" },
+                  { id: "cib",       label: "💳 Carte CIB" },
+                  { id: "cash",      label: "💵 Espèces" },
+                ].map(({ id, label }) => (
+                  <div
+                    key={id}
+                    className={`method-card${paymentMethod === id ? " active" : ""}`}
+                    onClick={() => {
+                      setPaymentMethod(id);
+                      setCcpConfirmed(false);
+                      setCashConfirmed(false);
+                    }}
+                  >
+                    {label}
+                  </div>
+                ))}
               </div>
 
-              {/* CARD FORM */}
+              {/* Formulaire carte */}
               {(paymentMethod === "cib" || paymentMethod === "edahabia") && (
                 <div className="card-form">
                   <div className="form-group">
                     <label>Numéro de carte</label>
                     <input
-                      name="number"
-                      value={cardInfo.number}
-                      onChange={handleCardChange}
-                      onBlur={handleCardBlur}
-                      placeholder="1234 5678 9012 3456"
-                      maxLength="19"
+                      name="number" value={cardInfo.number}
+                      onChange={handleCardChange} onBlur={handleCardBlur}
+                      placeholder="1234 5678 9012 3456" maxLength="19"
                       className={errors.number ? "error-input" : ""}
                     />
                     {errors.number && <span className="error-message">{errors.number}</span>}
                   </div>
-
                   <div className="form-row">
                     <div className="form-group">
                       <label>Expiration (MM/AA)</label>
                       <input
-                        name="expiry"
-                        value={cardInfo.expiry}
-                        onChange={handleCardChange}
-                        onBlur={handleCardBlur}
-                        placeholder="MM/AA"
-                        maxLength="5"
+                        name="expiry" value={cardInfo.expiry}
+                        onChange={handleCardChange} onBlur={handleCardBlur}
+                        placeholder="MM/AA" maxLength="5"
                         className={errors.expiry ? "error-input" : ""}
                       />
                       {errors.expiry && <span className="error-message">{errors.expiry}</span>}
                     </div>
-
                     <div className="form-group">
                       <label>CVV</label>
                       <input
-                        name="cvv"
-                        type="password"
-                        value={cardInfo.cvv}
-                        onChange={handleCardChange}
-                        onBlur={handleCardBlur}
+                        name="cvv" type="password" value={cardInfo.cvv}
+                        onChange={handleCardChange} onBlur={handleCardBlur}
                         maxLength="3"
                         className={errors.cvv ? "error-input" : ""}
                       />
                       {errors.cvv && <span className="error-message">{errors.cvv}</span>}
                     </div>
                   </div>
-
                   <div className="form-group">
                     <label>Nom sur la carte</label>
                     <input
-                      name="name"
-                      value={cardInfo.name}
-                      onChange={handleCardChange}
-                      onBlur={handleCardBlur}
+                      name="name" value={cardInfo.name}
+                      onChange={handleCardChange} onBlur={handleCardBlur}
                       placeholder="Jean Dupont"
                       className={errors.name ? "error-input" : ""}
                     />
@@ -399,8 +328,7 @@ export default function Payment() {
                   <p>Référence : {reservation.reservationId}</p>
                   <label className="checkbox-label">
                     <input
-                      type="checkbox"
-                      checked={ccpConfirmed}
+                      type="checkbox" checked={ccpConfirmed}
                       onChange={(e) => setCcpConfirmed(e.target.checked)}
                     />
                     Je confirme avoir effectué le virement
@@ -408,14 +336,13 @@ export default function Payment() {
                 </div>
               )}
 
-              {/* CASH */}
+              {/* Cash */}
               {paymentMethod === "cash" && (
                 <div className="info-box">
                   <p>Paiement à l'agence (Béjaïa Centre)</p>
                   <label className="checkbox-label">
                     <input
-                      type="checkbox"
-                      checked={cashConfirmed}
+                      type="checkbox" checked={cashConfirmed}
                       onChange={(e) => setCashConfirmed(e.target.checked)}
                     />
                     Je confirme payer à l'agence
@@ -428,9 +355,7 @@ export default function Payment() {
                 onClick={handlePayment}
                 disabled={loading || !isPaymentValid()}
               >
-                {loading
-                  ? "Traitement..."
-                  : `Payer ${reservation.total.toLocaleString()} DA`}
+                {loading ? "Traitement..." : `Payer ${reservation.total.toLocaleString()} DA`}
               </button>
             </div>
           </div>

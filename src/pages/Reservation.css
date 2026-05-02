@@ -11,9 +11,10 @@
   background: var(--bg);
   color: var(--text);
   font-family: 'DM Sans', sans-serif;
+  transition: background 0.5s, color 0.5s;
 }
 
-/* NAV */
+/* ===== NAV ===== */
 .res-nav {
   display: flex;
   justify-content: space-between;
@@ -25,15 +26,11 @@
   top: 0;
   z-index: 100;
   backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }
-.res-nav-logo { height: 38px; object-fit: contain; }
-.res-nav-logo-txt {
-  font-family: 'Syne', sans-serif;
-  font-weight: 800;
-  font-size: 1.1rem;
-  color: var(--orange);
-  letter-spacing: 3px;
-}
+.res-nav-logo { display: flex; align-items: center; }
+.res-nav-logo img { height: 65px; width: auto; object-fit: contain; transition: transform 0.3s ease; }
+.res-nav-logo img:hover { transform: scale(1.05); }
 .res-nav-links { display: flex; gap: 32px; }
 .res-nav-links span {
   cursor: pointer;
@@ -46,14 +43,30 @@
 }
 .res-nav-links span:hover { color: var(--orange); }
 
-/* BODY */
+/* Bouton toggle thème dans la nav */
+.res-theme-toggle {
+  background: var(--bg-3);
+  border: 1px solid var(--border-2);
+  border-radius: 50%;
+  width: 40px; height: 40px;
+  cursor: pointer;
+  font-size: 1.1rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.3s;
+}
+.res-theme-toggle:hover {
+  border-color: var(--orange);
+  transform: scale(1.1) rotate(20deg);
+}
+
+/* ===== BODY ===== */
 .res-body {
   max-width: 720px;
   margin: 0 auto;
   padding: 36px 20px 80px;
 }
 
-/* STEPPER */
+/* ===== STEPPER ===== */
 .stepper {
   display: flex;
   align-items: center;
@@ -74,20 +87,23 @@
   color: var(--text-2);
   font-weight: 700;
   font-size: 0.85rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: flex; align-items: center; justify-content: center;
   font-family: 'Syne', sans-serif;
   transition: all 0.3s;
 }
 .step-done   { background: #22c55e !important; border-color: #22c55e !important; color: white !important; }
-.step-active { background: transparent !important; border-color: var(--orange) !important; color: var(--orange) !important; box-shadow: 0 0 0 3px var(--orange-glow); }
+.step-active {
+  background: transparent !important;
+  border-color: var(--orange) !important;
+  color: var(--orange) !important;
+  box-shadow: 0 0 0 3px var(--orange-glow);
+}
 .step-label  { font-size: 0.68rem; color: var(--text-2); text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap; }
 .step-label-active { color: var(--orange); font-weight: 700; }
 .step-line   { height: 2px; width: 60px; background: var(--border-2); margin: 0 6px 22px; flex-shrink: 0; transition: background 0.3s; }
 .step-line-done { background: #22c55e; }
 
-/* PAGE TITLE */
+/* ===== PAGE TITLE ===== */
 .res-page-title { margin-bottom: 24px; }
 .res-page-title h1 {
   font-family: 'Syne', sans-serif;
@@ -97,7 +113,7 @@
 }
 .res-page-title .orange { color: var(--orange); }
 
-/* VOITURE CARD */
+/* ===== VOITURE CARD ===== */
 .res-car-card {
   display: flex; align-items: center; gap: 18px;
   background: var(--bg-2);
@@ -129,7 +145,7 @@
 }
 .rcc-price-unit { font-size: 0.72rem; color: var(--text-2); display: block; margin-top: 3px; }
 
-/* DATES CARD */
+/* ===== DATES CARD ===== */
 .res-dates-card {
   background: var(--bg-2);
   border: 1px solid var(--border-2);
@@ -173,7 +189,7 @@
   font-size: 0.82rem; font-weight: 700;
 }
 
-/* FORM */
+/* ===== FORMULAIRE ===== */
 .res-form { display: flex; flex-direction: column; gap: 20px; }
 .res-section {
   background: var(--bg-2);
@@ -192,6 +208,16 @@
 .res-field { display: flex; flex-direction: column; gap: 6px; }
 .res-field-full { grid-column: 1 / -1; }
 .res-field label { font-size: 0.72rem; color: var(--text-2); font-weight: 500; }
+.res-age-hint {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--orange);
+  margin-left: 6px;
+  background: var(--orange-bg);
+  border: 1px solid rgba(255,126,32,0.25);
+  padding: 2px 8px;
+  border-radius: 50px;
+}
 .res-field input {
   background: var(--input-bg);
   border: 1px solid var(--border-2);
@@ -204,10 +230,95 @@
 .res-field input:focus { border-color: var(--orange); }
 .res-field input.err { border-color: #ef4444; }
 .res-field input::placeholder { color: var(--text-3); }
-.err-msg { font-size: 0.7rem; color: #ef4444; display: flex; align-items: center; gap: 4px; }
-.err-msg::before { content: "⚠ "; }
+.err-msg { font-size: 0.7rem; color: #ef4444; }
 
-/* OPTIONS */
+/* ===== BOUTON DATE DE NAISSANCE ===== */
+.res-birth-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  background: var(--input-bg);
+  border: 1.5px solid var(--border-2);
+  border-radius: 12px;
+  padding: 13px 16px;
+  color: var(--text-3);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+  position: relative;
+  overflow: hidden;
+}
+.res-birth-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--orange-bg);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.res-birth-btn:hover {
+  border-color: var(--orange);
+  color: var(--text);
+}
+.res-birth-btn:hover::before { opacity: 1; }
+.res-birth-btn.err { border-color: #ef4444; }
+.res-birth-btn.res-birth-filled {
+  color: var(--text);
+  border-color: rgba(255,126,32,0.4);
+  background: var(--orange-bg);
+}
+.res-birth-icon { font-size: 1.1rem; flex-shrink: 0; }
+.res-birth-val { flex: 1; font-weight: 500; }
+.res-birth-age-ok {
+  background: rgba(34,197,94,0.15);
+  border: 1px solid rgba(34,197,94,0.35);
+  color: #22c55e;
+  padding: 3px 10px;
+  border-radius: 50px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  animation: birthAgeIn 0.3s ease;
+}
+.res-birth-age-nok {
+  background: rgba(239,68,68,0.12);
+  border: 1px solid rgba(239,68,68,0.3);
+  color: #ef4444;
+  padding: 3px 10px;
+  border-radius: 50px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+@keyframes birthAgeIn {
+  from { opacity: 0; transform: scale(0.85); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.res-birth-cal-icon { font-size: 1rem; color: var(--text-3); flex-shrink: 0; margin-left: 4px; }
+.err-msg-birth {
+  font-size: 0.73rem;
+  color: #ef4444;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+}
+.res-birth-valid {
+  font-size: 0.75rem;
+  color: #22c55e;
+  background: rgba(34,197,94,0.08);
+  border: 1px solid rgba(34,197,94,0.2);
+  border-radius: 8px;
+  padding: 7px 12px;
+  margin-top: 4px;
+  animation: birthAgeIn 0.3s ease;
+}
+
+/* ===== OPTIONS ===== */
 .res-options { display: flex; flex-direction: column; gap: 10px; }
 .res-opt {
   display: flex; align-items: center; justify-content: space-between;
@@ -218,7 +329,7 @@
 }
 .res-opt:hover { border-color: var(--orange); }
 .res-opt-on { border-color: var(--orange) !important; background: var(--orange-bg) !important; }
-.res-opt-left { display: flex; align-items: center; gap: 12px; }
+.res-opt-left { display: flex; align-items: center; gap: 10px; }
 .res-opt-check {
   width: 22px; height: 22px; border-radius: 6px;
   border: 2px solid var(--border-2);
@@ -227,10 +338,11 @@
   transition: all 0.2s; flex-shrink: 0;
 }
 .res-opt-check-on { background: var(--orange); border-color: var(--orange); }
+.res-opt-icon-label { font-size: 1.05rem; }
 .res-opt-label { font-size: 0.88rem; color: var(--text); font-weight: 500; }
 .res-opt-price { font-size: 0.78rem; color: var(--orange); font-weight: 600; }
 
-/* RECAP */
+/* ===== RECAP ===== */
 .res-recap { display: flex; flex-direction: column; }
 .recap-row {
   display: flex; justify-content: space-between; align-items: center;
@@ -251,7 +363,7 @@
 }
 .green { color: #22c55e !important; }
 
-/* BTN */
+/* ===== BOUTON CONTINUER ===== */
 .btn-continue {
   width: 100%; background: var(--orange); border: none;
   padding: 18px; border-radius: 50px; color: white;
@@ -261,7 +373,7 @@
 }
 .btn-continue:hover { transform: translateY(-3px); box-shadow: 0 14px 36px var(--orange-glow); background: var(--orange-dark); }
 
-/* LOADING */
+/* ===== LOADING ===== */
 .res-loading {
   min-height: 100vh;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -276,6 +388,290 @@
 }
 @keyframes spin { to { transform: rotate(360deg); } }
 
+/* =====================================================================
+   CALENDRIER DATE DE NAISSANCE (BirthDateCalendar)
+   Deux classes racine : .bdcal-dark et .bdcal-light
+   Elles définissent les tokens locaux sans toucher aux variables globales
+   ===================================================================== */
+
+/* ── OVERLAY ── */
+.bdcal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.82);
+  z-index: 5000;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  display: flex; justify-content: center; align-items: center;
+  padding: 20px;
+  animation: bdcalFadeIn 0.25s ease;
+}
+@keyframes bdcalFadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* ── MODAL CONTENEUR ── */
+.bdcal-modal {
+  width: 100%;
+  max-width: 420px;
+  border-radius: 26px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.7);
+  animation: bdcalSlideIn 0.42s cubic-bezier(0.34,1.56,0.64,1);
+  border: 1px solid transparent;
+}
+@keyframes bdcalSlideIn {
+  from { opacity: 0; transform: scale(0.9) translateY(24px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* ── MODE SOMBRE ── */
+.bdcal-dark {
+  --bcal-bg:         #0e0e0e;
+  --bcal-bg2:        #151515;
+  --bcal-bg3:        #1e1e1e;
+  --bcal-border:     #2a2a2a;
+  --bcal-text:       #f0f0f0;
+  --bcal-text2:      #888;
+  --bcal-text3:      #444;
+  --bcal-disabled:   #282828;
+  --bcal-disabled-t: #333;
+  background: var(--bcal-bg);
+  border-color: #222;
+}
+
+/* ── MODE CLAIR ── */
+.bdcal-light {
+  --bcal-bg:         #ffffff;
+  --bcal-bg2:        #f5f5f5;
+  --bcal-bg3:        #efefef;
+  --bcal-border:     #e0e0e0;
+  --bcal-text:       #111111;
+  --bcal-text2:      #666666;
+  --bcal-text3:      #aaaaaa;
+  --bcal-disabled:   #f0f0f0;
+  --bcal-disabled-t: #ccc;
+  background: var(--bcal-bg);
+  border-color: #e0e0e0;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.18);
+}
+
+/* ── EN-TÊTE ── */
+.bdcal-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 18px 22px;
+  background: var(--bcal-bg2);
+  border-bottom: 1px solid var(--bcal-border);
+}
+.bdcal-header-left { display: flex; align-items: center; gap: 13px; }
+.bdcal-header-icon { font-size: 1.8rem; }
+.bdcal-header-title {
+  display: block;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.78rem; font-weight: 800;
+  color: var(--orange);
+  text-transform: uppercase; letter-spacing: 2px;
+}
+.bdcal-header-sub {
+  display: block;
+  font-size: 0.68rem;
+  color: var(--bcal-text2);
+  margin-top: 2px;
+}
+.bdcal-close {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--bcal-bg3); border: 1px solid var(--bcal-border);
+  color: var(--bcal-text2); cursor: pointer; font-size: 0.82rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+.bdcal-close:hover { color: var(--orange); border-color: var(--orange); }
+
+/* ── PILL SÉLECTION ── */
+.bdcal-selected-pill {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 20px;
+  background: var(--bcal-bg2);
+  border-bottom: 1px solid var(--bcal-border);
+}
+.bdcal-pill-icon { font-size: 1.2rem; flex-shrink: 0; }
+.bdcal-pill-content { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.bdcal-pill-label {
+  font-size: 0.6rem; font-weight: 700;
+  color: var(--bcal-text3); text-transform: uppercase; letter-spacing: 1px;
+}
+.bdcal-pill-val {
+  font-size: 0.9rem; font-weight: 600;
+  color: var(--bcal-text);
+}
+.bdcal-age-badge {
+  padding: 4px 12px; border-radius: 50px;
+  font-size: 0.72rem; font-weight: 700;
+  flex-shrink: 0;
+  animation: birthAgeIn 0.3s ease;
+}
+.bdcal-age-ok  { background: rgba(34,197,94,0.15); border: 1px solid rgba(34,197,94,0.35); color: #22c55e; }
+.bdcal-age-nok { background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.3);  color: #ef4444; }
+
+/* ── NAVIGATION MOIS ── */
+.bdcal-nav {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 20px;
+  background: var(--bcal-bg2);
+  border-bottom: 1px solid var(--bcal-border);
+  gap: 12px;
+}
+.bdcal-nav-btn {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--bcal-bg3); border: 1px solid var(--bcal-border);
+  color: var(--bcal-text); font-size: 1.3rem;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: all 0.2s; flex-shrink: 0; line-height: 1;
+}
+.bdcal-nav-btn:hover:not(.bdcal-nav-disabled) {
+  background: var(--orange); border-color: var(--orange); color: white;
+}
+.bdcal-nav-disabled { opacity: 0.25; cursor: not-allowed; }
+.bdcal-nav-center { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.bdcal-month-label {
+  font-family: 'Syne', sans-serif; font-size: 0.82rem; font-weight: 800;
+  color: var(--orange); letter-spacing: 1.5px; text-transform: uppercase;
+}
+.bdcal-year-btn {
+  background: var(--bcal-bg3);
+  border: 1px solid var(--bcal-border);
+  border-radius: 50px; padding: 4px 14px;
+  color: var(--bcal-text); font-family: 'Syne', sans-serif;
+  font-size: 0.95rem; font-weight: 800;
+  cursor: pointer; transition: all 0.2s;
+  display: flex; align-items: center; gap: 6px;
+}
+.bdcal-year-btn:hover { border-color: var(--orange); color: var(--orange); }
+.bdcal-year-chevron { font-size: 0.6rem; opacity: 0.6; }
+
+/* ── SÉLECTEUR D'ANNÉE ── */
+.bdcal-year-picker {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 6px; padding: 14px 18px;
+  background: var(--bcal-bg);
+  max-height: 260px; overflow-y: auto;
+  border-bottom: 1px solid var(--bcal-border);
+  scrollbar-width: thin;
+  scrollbar-color: var(--orange) transparent;
+}
+.bdcal-year-picker::-webkit-scrollbar { width: 4px; }
+.bdcal-year-picker::-webkit-scrollbar-thumb { background: var(--orange); border-radius: 4px; }
+.bdcal-year-item {
+  padding: 9px 4px; border-radius: 10px; text-align: center;
+  background: var(--bcal-bg3); border: 1px solid var(--bcal-border);
+  color: var(--bcal-text); font-size: 0.82rem; font-weight: 600;
+  cursor: pointer; transition: all 0.18s; font-family: 'DM Sans', sans-serif;
+}
+.bdcal-year-item:hover { border-color: var(--orange); color: var(--orange); }
+.bdcal-year-active {
+  background: var(--orange) !important;
+  border-color: var(--orange) !important;
+  color: white !important;
+  box-shadow: 0 4px 14px var(--orange-glow);
+}
+
+/* ── GRILLE CALENDRIER ── */
+.bdcal-grid {
+  display: grid; grid-template-columns: repeat(7, 1fr);
+  gap: 3px; padding: 10px 16px 8px;
+  background: var(--bcal-bg);
+}
+.bdcal-day-name {
+  text-align: center; font-size: 0.64rem; font-weight: 700;
+  color: var(--bcal-text3); padding: 6px 0;
+  text-transform: uppercase; letter-spacing: 0.5px;
+}
+.bdcal-day {
+  text-align: center; padding: 10px 4px;
+  font-size: 0.88rem; color: var(--bcal-text);
+  border-radius: 10px; transition: all 0.18s;
+  font-weight: 500; line-height: 1; cursor: default; user-select: none;
+}
+.bdcal-empty { visibility: hidden; }
+
+/* Jours désactivés (moins de 21 ans) */
+.bdcal-disabled {
+  color: var(--bcal-disabled-t) !important;
+  background: var(--bcal-disabled) !important;
+  cursor: not-allowed !important;
+  border-radius: 10px;
+  font-size: 0.78rem;
+}
+
+/* Jours cliquables */
+.bdcal-clickable { cursor: pointer; }
+.bdcal-clickable:hover {
+  background: var(--bcal-bg3);
+  color: var(--orange);
+}
+
+/* Jour sélectionné */
+.bdcal-selected {
+  background: var(--orange) !important;
+  color: white !important;
+  font-weight: 800 !important;
+  box-shadow: 0 4px 14px var(--orange-glow);
+  cursor: pointer;
+  animation: bdcalSelected 0.3s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes bdcalSelected {
+  from { transform: scale(0.8); opacity: 0.5; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+/* ── LÉGENDE ── */
+.bdcal-legend {
+  display: flex; align-items: center; justify-content: center;
+  gap: 18px; padding: 8px 18px 6px;
+  background: var(--bcal-bg);
+  border-top: 1px solid var(--bcal-border);
+}
+.bdcal-legend-item {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 0.66rem; color: var(--bcal-text2);
+}
+.bdcal-legend-dot {
+  width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+}
+.bdcal-legend-dot-disabled { background: var(--bcal-disabled-t); }
+.bdcal-legend-dot-ok { background: var(--orange); }
+
+/* ── ACTIONS ── */
+.bdcal-actions {
+  display: flex; gap: 12px;
+  padding: 14px 18px;
+  background: var(--bcal-bg2);
+  border-top: 1px solid var(--bcal-border);
+}
+.bdcal-btn-cancel {
+  flex: 1;
+  background: var(--bcal-bg3); border: 1px solid var(--bcal-border);
+  color: var(--bcal-text2); padding: 13px; border-radius: 50px;
+  font-family: 'Syne', sans-serif; font-weight: 700;
+  font-size: 0.76rem; text-transform: uppercase; letter-spacing: 1.5px;
+  cursor: pointer; transition: all 0.2s;
+}
+.bdcal-btn-cancel:hover { border-color: var(--bcal-text2); color: var(--bcal-text); }
+.bdcal-btn-confirm {
+  flex: 2;
+  background: var(--orange); border: none;
+  color: white; padding: 13px; border-radius: 50px;
+  font-family: 'Syne', sans-serif; font-weight: 700;
+  font-size: 0.82rem; text-transform: uppercase; letter-spacing: 1px;
+  cursor: pointer; box-shadow: 0 6px 20px var(--orange-glow); transition: all 0.2s;
+}
+.bdcal-btn-confirm:hover:not(.bdcal-btn-disabled) {
+  background: var(--orange-dark); transform: translateY(-2px);
+  box-shadow: 0 10px 28px var(--orange-glow);
+}
+.bdcal-btn-disabled {
+  opacity: 0.4; cursor: not-allowed;
+  box-shadow: none !important; transform: none !important;
+}
+
+/* ===== RESPONSIVE ===== */
 @media (max-width: 600px) {
   .res-grid-2 { grid-template-columns: 1fr; }
   .rdc-fields { grid-template-columns: 1fr; }
@@ -283,4 +679,8 @@
   .rcc-price { width: 100%; text-align: left; }
   .stepper { overflow-x: auto; }
   .step-line { width: 30px; }
+  .bdcal-modal { max-width: 100%; border-radius: 20px 20px 0 0; }
+  .bdcal-overlay { align-items: flex-end; padding: 0; }
+  .bdcal-year-picker { grid-template-columns: repeat(3, 1fr); }
+  .bdcal-grid { padding: 8px 12px; }
 }

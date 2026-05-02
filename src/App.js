@@ -6,6 +6,9 @@ import Reservation from "./pages/Reservation";
 import Payment from "./pages/Payment";
 import Confirmation from "./pages/Confirmation";
 
+/* ✅ AJOUT */
+import Admin from "./pages/Admin";
+
 function App() {
   return (
     <Routes>
@@ -14,6 +17,9 @@ function App() {
       <Route path="/reservation" element={<Reservation />} />
       <Route path="/payment" element={<Payment />} />
       <Route path="/confirmation" element={<Confirmation />} />
+
+      {/* ✅ AJOUT */}
+      <Route path="/admin" element={<Admin />} />
     </Routes>
   );
 }

@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Confirmation.css";
-import logoBlack from "../assets/logo-black.png";
+import logoLight from "../assets/logo-black.png";
+import logoDark from "../assets/logo-white.png";
 
 export default function Confirmation() {
   const navigate = useNavigate();
@@ -10,6 +11,28 @@ export default function Confirmation() {
   const [showSignaturePad, setShowSignaturePad] = useState(false);
   const [logoBase64, setLogoBase64] = useState(null);
 
+  /* ─── Thème synchronisé avec localStorage ─── */
+  const [darkMode, setDarkMode] = useState(() => {
+    const saved = localStorage.getItem("theme");
+    if (saved) return saved === "dark";
+    return window.matchMedia("(prefers-color-scheme: dark)").matches;
+  });
+
+  /* Applique data-theme sur <html> à chaque changement */
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", darkMode ? "dark" : "light");
+    localStorage.setItem("theme", darkMode ? "dark" : "light");
+  }, [darkMode]);
+
+  /* Écoute les changements depuis d'autres onglets */
+  useEffect(() => {
+    const onStorage = (e) => {
+      if (e.key === "theme") setDarkMode(e.newValue === "dark");
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
+
   useEffect(() => {
     const savedResa = localStorage.getItem("confirmedReservation");
     if (savedResa) {
@@ -17,20 +40,23 @@ export default function Confirmation() {
     } else {
       navigate("/");
     }
+
+    /* Charge le logo en base64 pour le PDF/HTML téléchargeable */
     const loadLogo = async () => {
       try {
-        const response = await fetch(logoBlack);
+        const response = await fetch(logoLight);
         const blob = await response.blob();
         const reader = new FileReader();
         reader.onloadend = () => setLogoBase64(reader.result);
         reader.readAsDataURL(blob);
-      } catch (err) {
-        setLogoBase64(logoBlack);
+      } catch {
+        setLogoBase64(logoLight);
       }
     };
     loadLogo();
   }, [navigate]);
 
+  /* ─── Téléchargement du contrat ─── */
   const handleDownload = () => {
     if (!reservation) return;
 
@@ -38,27 +64,26 @@ export default function Confirmation() {
       new Date(d).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
     const formatPrice = (p) => p.toLocaleString() + " DA";
 
-    const optionsTotal = (reservation.conducteurSupplementaire ? 1500 : 0) +
-                         (reservation.siegeAuto ? 800 : 0) +
-                         (reservation.assurancePremium ? 2500 : 0);
-    const carPricePerDay = reservation.total - optionsTotal;
-    const dailyRate = Math.round(carPricePerDay / reservation.days);
+    const optionsTotal =
+      (reservation.conducteurSupplementaire ? 500 * reservation.days : 0) +
+      (reservation.siegeAuto ? 1000 : 0) +
+      (reservation.assurancePremium ? 800 * reservation.days : 0);
+    const carPricePerDay = Math.round((reservation.total - optionsTotal) / reservation.days);
     const currentDate = new Date().toLocaleString("fr-FR");
+    const logoSrc = logoBase64 || logoLight;
 
-    const clientInfo = JSON.parse(localStorage.getItem("clientInfo") || "{}");
     const client = {
-      nom: clientInfo.nom || clientInfo.fullName || "Non renseigné",
-      prenom: clientInfo.prenom || "",
-      email: clientInfo.email || "Non renseigné",
-      telephone: clientInfo.telephone || clientInfo.phone || "Non renseigné",
-      adresse: clientInfo.adresse || "Non renseignée",
-      ville: clientInfo.ville || "Non renseignée",
-      codePostal: clientInfo.codePostal || "",
-      permis: clientInfo.numeroPermis || clientInfo.permis || "Non renseigné",
-      dateNaissance: clientInfo.dateNaissance || "Non renseignée",
+      nom: reservation.nom || "Non renseigné",
+      prenom: reservation.prenom || "",
+      email: reservation.email || "Non renseigné",
+      telephone: reservation.telephone || "Non renseigné",
+      adresse: reservation.adresse || "Non renseignée",
+      ville: reservation.ville || "Non renseignée",
+      codePostal: reservation.codePostal || "",
+      permis: reservation.permis || "Non renseigné",
+      dateNaissance: reservation.dateNaissance || "Non renseignée",
     };
     const fullName = client.prenom ? `${client.prenom} ${client.nom}` : client.nom;
-    const logoSrc = logoBase64 || logoBlack;
 
     const html = `<!DOCTYPE html>
 <html><head><meta charset="UTF-8"><title>Contrat CARLOC</title>
@@ -80,8 +105,6 @@ export default function Confirmation() {
     margin: 0 auto;
     padding: 0.6cm 0.8cm;
     position: relative;
-    page-break-after: avoid;
-    break-inside: avoid;
   }
   .header {
     display: flex;
@@ -203,41 +226,36 @@ export default function Confirmation() {
     <div style="width:40px;"></div>
   </div>
 
-  <!-- Client : TOUTES LES INFOS (nom, date naissance, email, tel, adresse, PERMIS) -->
   <div class="grid2">
     <div class="card"><div class="label">Nom complet</div><div class="value">${fullName}</div></div>
     <div class="card"><div class="label">Date de naissance</div><div class="value">${client.dateNaissance}</div></div>
     <div class="card"><div class="label">Email</div><div class="value">${client.email}</div></div>
     <div class="card"><div class="label">Téléphone</div><div class="value">${client.telephone}</div></div>
     <div class="card"><div class="label">Adresse</div><div class="value">${client.adresse}, ${client.ville} ${client.codePostal}</div></div>
-    <div class="card"><div class="label">N° PERMIS DE CONDUIRE</div><div class="value">${client.permis}</div></div>
+    <div class="card"><div class="label">N° Permis de conduire</div><div class="value">${client.permis}</div></div>
   </div>
 
-  <!-- Période -->
   <div class="grid3">
-    <div class="card"><div class="label">Début</div><div class="value">${formatDate(reservation.dates.start)}</div></div>
-    <div class="card"><div class="label">Fin</div><div class="value">${formatDate(reservation.dates.end)}</div></div>
+    <div class="card"><div class="label">Début</div><div class="value">${reservation.dates.start}</div></div>
+    <div class="card"><div class="label">Fin</div><div class="value">${reservation.dates.end}</div></div>
     <div class="card"><div class="label">Durée</div><div class="value">${reservation.days} jour${reservation.days > 1 ? "s" : ""}</div></div>
   </div>
 
-  <!-- Véhicule -->
   <div class="vehicle">
     <div class="vehicle-name">${reservation.car.name}</div>
     <div class="vehicle-brand">${reservation.car.brand}</div>
     <div class="features"><span>🔑 Climatisation</span><span>📡 GPS</span><span>🛞 Assistance</span><span>📍 Béjaïa Centre</span></div>
   </div>
 
-  <!-- Tarifs -->
   <div class="price-table">
-    <div class="price-row"><span>Tarif journalier</span><span>${formatPrice(dailyRate)}</span></div>
-    <div class="price-row"><span>Location (${reservation.days}j)</span><span>${formatPrice(carPricePerDay)}</span></div>
-    ${reservation.conducteurSupplementaire ? `<div class="price-row"><span>Conducteur sup.</span><span>+1500 DA</span></div>` : ""}
-    ${reservation.siegeAuto ? `<div class="price-row"><span>Siège auto enfant</span><span>+1000 DA</span></div>` : ""}
-    ${reservation.assurancePremium ? `<div class="price-row"><span>Assurance premium</span><span>+2500 DA</span></div>` : ""}
+    <div class="price-row"><span>Tarif journalier</span><span>${formatPrice(carPricePerDay)}</span></div>
+    <div class="price-row"><span>Location (${reservation.days}j)</span><span>${formatPrice(carPricePerDay * reservation.days)}</span></div>
+    ${reservation.conducteurSupplementaire ? `<div class="price-row"><span>Conducteur sup.</span><span>+${formatPrice(500 * reservation.days)}</span></div>` : ""}
+    ${reservation.siegeAuto ? `<div class="price-row"><span>Siège auto enfant</span><span>+1 000 DA</span></div>` : ""}
+    ${reservation.assurancePremium ? `<div class="price-row"><span>Assurance premium</span><span>+${formatPrice(800 * reservation.days)}</span></div>` : ""}
     <div class="price-row highlight"><span>TOTAL TTC</span><span>${formatPrice(reservation.total)}</span></div>
   </div>
 
-  <!-- Signature + cachet agence -->
   <div class="sign-row">
     <div class="sign-box">
       <div class="label">SIGNATURE DU CLIENT</div>
@@ -253,7 +271,6 @@ export default function Confirmation() {
     </div>
   </div>
 
-  <!-- Pied de page avec cachet CARLOC -->
   <div class="footer">
     <div>📧 Copie à ${client.email}</div>
     <div>📍 Présenter permis + carte ID + ce contrat</div>
@@ -278,6 +295,7 @@ export default function Confirmation() {
   };
 
   const handleSignature = () => setShowSignaturePad(true);
+
   const saveSignature = (dataUrl) => {
     setSignatureData(dataUrl);
     setShowSignaturePad(false);
@@ -285,47 +303,116 @@ export default function Confirmation() {
     localStorage.setItem("confirmedReservation", JSON.stringify(updated));
   };
 
-  if (!reservation) return <div className="conf-loading"><div className="spinner"></div><p>Chargement...</p></div>;
+  if (!reservation) {
+    return (
+      <div className="conf-loading">
+        <div className="spinner" />
+        <p>Chargement...</p>
+      </div>
+    );
+  }
 
   return (
     <div className="confirmation-page">
       <div className="conf-container">
         <div className="conf-card">
+
+          {/* Bouton toggle thème */}
+          <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: "16px" }}>
+            <button
+              onClick={() => setDarkMode((d) => !d)}
+              style={{
+                background: "var(--bg-3)",
+                border: "1px solid var(--border-2)",
+                color: "var(--text-2)",
+                padding: "6px 16px",
+                borderRadius: "50px",
+                cursor: "pointer",
+                fontSize: "0.78rem",
+                fontWeight: "600",
+                fontFamily: "'DM Sans', sans-serif",
+                transition: "all 0.25s",
+              }}
+            >
+              {darkMode ? "☀ Clair" : "🌙 Sombre"}
+            </button>
+          </div>
+
           <div className="conf-icon">✅</div>
           <h1>Réservation confirmée</h1>
           <p className="conf-subtitle">Votre contrat de location est prêt</p>
+
           <div className="conf-details">
-            <div className="detail-row"><span>Contrat n°</span><strong>{reservation.reservationId}</strong></div>
-            <div className="detail-row"><span>Véhicule</span><strong>{reservation.car.name} ({reservation.car.brand})</strong></div>
-            <div className="detail-row"><span>Période</span><strong>{reservation.dates.start} → {reservation.dates.end}</strong></div>
-            <div className="detail-row"><span>Durée</span><strong>{reservation.days} jour{reservation.days > 1 ? "s" : ""}</strong></div>
-            <div className="detail-row"><span>Total</span><strong className="total">{reservation.total.toLocaleString()} DA</strong></div>
+            <div className="detail-row">
+              <span>Contrat n°</span>
+              <strong>{reservation.reservationId}</strong>
+            </div>
+            <div className="detail-row">
+              <span>Véhicule</span>
+              <strong>{reservation.car.name} ({reservation.car.brand})</strong>
+            </div>
+            <div className="detail-row">
+              <span>Période</span>
+              <strong>{reservation.dates.start} → {reservation.dates.end}</strong>
+            </div>
+            <div className="detail-row">
+              <span>Durée</span>
+              <strong>{reservation.days} jour{reservation.days > 1 ? "s" : ""}</strong>
+            </div>
+            <div className="detail-row">
+              <span>Total</span>
+              <strong className="total">{reservation.total.toLocaleString()} DA</strong>
+            </div>
           </div>
-          <div className="conf-options"><h3>Options</h3><ul>
-            {reservation.conducteurSupplementaire && <li>✓ Conducteur supplémentaire</li>}
-            {reservation.siegeAuto && <li>✓ Siège auto enfant</li>}
-            {reservation.assurancePremium && <li>✓ Assurance premium</li>}
-            {!reservation.conducteurSupplementaire && !reservation.siegeAuto && !reservation.assurancePremium && <li>Aucune option</li>}
-          </ul></div>
-          {signatureData && <div className="signature-preview-section"><h3>Signature</h3><img src={signatureData} alt="Signature" className="signature-preview-img" /></div>}
+
+          <div className="conf-options">
+            <h3>Options</h3>
+            <ul>
+              {reservation.conducteurSupplementaire && <li>✓ Conducteur supplémentaire</li>}
+              {reservation.siegeAuto && <li>✓ Siège auto enfant</li>}
+              {reservation.assurancePremium && <li>✓ Assurance premium</li>}
+              {!reservation.conducteurSupplementaire && !reservation.siegeAuto && !reservation.assurancePremium && (
+                <li>Aucune option</li>
+              )}
+            </ul>
+          </div>
+
+          {signatureData && (
+            <div className="signature-preview-section">
+              <h3>Signature</h3>
+              <img src={signatureData} alt="Signature" className="signature-preview-img" />
+            </div>
+          )}
+
           <div className="conf-actions">
-            {!signatureData && <button className="btn-signature" onClick={handleSignature}>✍️ Signer</button>}
+            {!signatureData && (
+              <button className="btn-signature" onClick={handleSignature}>✍️ Signer</button>
+            )}
             <button className="btn-download" onClick={handleDownload}>📄 Télécharger</button>
             <button className="btn-back" onClick={() => navigate("/")}>← Accueil</button>
           </div>
-          <div className="conf-info"><p>📧 Email envoyé</p><p>📍 Agence Béjaïa Centre</p></div>
+
+          <div className="conf-info">
+            <p>📧 Email de confirmation envoyé</p>
+            <p>📍 Agence Béjaïa Centre — Présenter permis + carte ID</p>
+          </div>
         </div>
       </div>
-      {showSignaturePad && <SignatureModal onSave={saveSignature} onClose={() => setShowSignaturePad(false)} />}
+
+      {showSignaturePad && (
+        <SignatureModal onSave={saveSignature} onClose={() => setShowSignaturePad(false)} />
+      )}
     </div>
   );
 }
 
-// SignatureModal (inchangé, fonctionnel)
+/* =========================================
+   SIGNATURE MODAL
+   ========================================= */
 function SignatureModal({ onSave, onClose }) {
   const [signature, setSignature] = useState(null);
   const canvasRef = useRef(null);
-  let drawing = false;
+  const drawingRef = useRef(false);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -337,50 +424,65 @@ function SignatureModal({ onSave, onClose }) {
     }
   }, []);
 
-  const start = (e) => {
-    drawing = true;
-    const canvas = canvasRef.current;
-    const ctx = canvas.getContext("2d");
+  const getPos = (e, canvas) => {
     const rect = canvas.getBoundingClientRect();
     const scaleX = canvas.width / rect.width;
     const scaleY = canvas.height / rect.height;
-    const x = (e.clientX - rect.left) * scaleX;
-    const y = (e.clientY - rect.top) * scaleY;
+    return {
+      x: (e.clientX - rect.left) * scaleX,
+      y: (e.clientY - rect.top) * scaleY,
+    };
+  };
+
+  const start = (e) => {
+    drawingRef.current = true;
+    const canvas = canvasRef.current;
+    const ctx = canvas.getContext("2d");
+    const { x, y } = getPos(e, canvas);
     ctx.beginPath();
     ctx.moveTo(x, y);
   };
+
   const draw = (e) => {
-    if (!drawing) return;
+    if (!drawingRef.current) return;
     const canvas = canvasRef.current;
     const ctx = canvas.getContext("2d");
-    const rect = canvas.getBoundingClientRect();
-    const scaleX = canvas.width / rect.width;
-    const scaleY = canvas.height / rect.height;
-    const x = (e.clientX - rect.left) * scaleX;
-    const y = (e.clientY - rect.top) * scaleY;
+    const { x, y } = getPos(e, canvas);
     ctx.lineTo(x, y);
     ctx.stroke();
   };
-  const stop = () => { drawing = false; };
+
+  const stop = () => { drawingRef.current = false; };
+
   const clearCanvas = () => {
     const canvas = canvasRef.current;
-    const ctx = canvas.getContext("2d");
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    canvas.getContext("2d").clearRect(0, 0, canvas.width, canvas.height);
     setSignature(null);
   };
+
   const saveCanvas = () => setSignature(canvasRef.current.toDataURL());
   const confirm = () => { if (signature) onSave(signature); };
+
   return (
     <div className="signature-modal-overlay" onClick={onClose}>
       <div className="signature-modal" onClick={(e) => e.stopPropagation()}>
         <h3>Signature</h3>
-        <canvas ref={canvasRef} width={500} height={150} className="signature-canvas"
-          onMouseDown={start} onMouseMove={draw} onMouseUp={stop} onMouseLeave={stop} />
+        <canvas
+          ref={canvasRef} width={500} height={150}
+          className="signature-canvas"
+          onMouseDown={start} onMouseMove={draw}
+          onMouseUp={stop} onMouseLeave={stop}
+        />
         <div className="signature-buttons">
           <button className="btn-clear" onClick={clearCanvas}>Effacer</button>
           <button className="btn-save-sign" onClick={saveCanvas}>Valider</button>
         </div>
-        {signature && <div className="signature-confirm"><img src={signature} alt="aperçu" /><button className="btn-confirm" onClick={confirm}>Confirmer</button></div>}
+        {signature && (
+          <div className="signature-confirm">
+            <img src={signature} alt="aperçu" />
+            <button className="btn-confirm" onClick={confirm}>Confirmer</button>
+          </div>
+        )}
         <button className="btn-close" onClick={onClose}>Fermer</button>
       </div>
     </div>

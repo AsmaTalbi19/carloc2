@@ -1,18 +1,45 @@
 @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap');
 
-:root {
-  --bg: #0a0a0a;
-  --bg-2: #141414;
-  --bg-3: #1a1a1a;
-  --border: #2a2a2a;
-  --border-2: #333333;
-  --text: #ffffff;
-  --text-2: #a0a0a0;
-  --text-3: #6b6b6b;
-  --orange: #ff6b35;
-  --orange-dark: #e55a2b;
-  --orange-glow: rgba(255, 107, 53, 0.2);
+/* =========================================
+   THÈME — variables définies localement
+   ========================================= */
+
+:root,
+[data-theme="dark"] {
+  --bg:          #0a0a0a;
+  --bg-2:        #141414;
+  --bg-3:        #1a1a1a;
+  --bg-4:        #222222;
+  --border:      #2a2a2a;
+  --border-2:    #333333;
+  --text:        #f0f0f0;
+  --text-2:      #a0a0a0;
+  --text-3:      #6b6b6b;
+  --orange:      #ff7e20;
+  --orange-dark: #e06810;
+  --orange-glow: rgba(255,126,32,0.25);
+  --orange-bg:   rgba(255,126,32,0.08);
 }
+
+[data-theme="light"] {
+  --bg:          #f0f2f5;
+  --bg-2:        #ffffff;
+  --bg-3:        #f4f4f4;
+  --bg-4:        #e8e8e8;
+  --border:      #e0e0e0;
+  --border-2:    #d0d0d0;
+  --text:        #111111;
+  --text-2:      #555555;
+  --text-3:      #999999;
+  --orange:      #ff7e20;
+  --orange-dark: #e06810;
+  --orange-glow: rgba(255,126,32,0.20);
+  --orange-bg:   rgba(255,126,32,0.10);
+}
+
+/* =========================================
+   PAGE
+   ========================================= */
 
 .confirmation-page {
   min-height: 100vh;
@@ -22,8 +49,11 @@
   align-items: center;
   justify-content: center;
   font-family: 'DM Sans', sans-serif;
+  transition: background 0.3s;
 }
+
 .conf-container { max-width: 750px; width: 100%; }
+
 .conf-card {
   background: var(--bg-2);
   border: 1px solid var(--border-2);
@@ -32,20 +62,31 @@
   text-align: center;
   box-shadow: 0 0 40px var(--orange-glow);
   animation: fadeInUp 0.6s ease;
+  transition: background 0.3s, border-color 0.3s;
 }
+
 @keyframes fadeInUp {
   from { opacity: 0; transform: translateY(40px); }
-  to { opacity: 1; transform: translateY(0); }
+  to   { opacity: 1; transform: translateY(0); }
 }
+
 .conf-icon { font-size: 3.5rem; margin-bottom: 20px; }
+
 .conf-card h1 {
   font-family: 'Syne', sans-serif;
   font-size: 2.2rem;
   font-weight: 700;
   color: var(--text);
   margin-bottom: 10px;
+  transition: color 0.3s;
 }
-.conf-subtitle { color: var(--text-2); margin-bottom: 35px; font-size: 0.95rem; }
+
+.conf-subtitle { color: var(--text-2); margin-bottom: 35px; font-size: 0.95rem; transition: color 0.3s; }
+
+/* =========================================
+   DETAILS
+   ========================================= */
+
 .conf-details {
   background: var(--bg-3);
   border: 1px solid var(--border);
@@ -53,7 +94,9 @@
   padding: 20px;
   margin-bottom: 25px;
   text-align: left;
+  transition: background 0.3s, border-color 0.3s;
 }
+
 .detail-row {
   display: flex;
   justify-content: space-between;
@@ -61,11 +104,18 @@
   padding: 12px 0;
   border-bottom: 1px solid var(--border);
   gap: 12px;
+  transition: border-color 0.3s;
 }
+
 .detail-row:last-child { border-bottom: none; }
-.detail-row span { color: var(--text-2); font-size: 0.88rem; }
-.detail-row strong { color: var(--text); font-weight: 600; text-align: right; }
+.detail-row span { color: var(--text-2); font-size: 0.88rem; transition: color 0.3s; }
+.detail-row strong { color: var(--text); font-weight: 600; text-align: right; transition: color 0.3s; }
 .total { color: var(--orange) !important; font-size: 1.1rem; }
+
+/* =========================================
+   OPTIONS
+   ========================================= */
+
 .conf-options {
   background: var(--bg-3);
   border: 1px solid var(--border);
@@ -73,7 +123,9 @@
   padding: 18px 20px;
   margin-bottom: 25px;
   text-align: left;
+  transition: background 0.3s, border-color 0.3s;
 }
+
 .conf-options h3 {
   font-family: 'Syne', sans-serif;
   font-size: 0.82rem; font-weight: 800;
@@ -81,8 +133,14 @@
   text-transform: uppercase; letter-spacing: 1.5px;
   margin-bottom: 12px;
 }
+
 .conf-options ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-.conf-options li { font-size: 0.86rem; color: var(--text-2); }
+.conf-options li { font-size: 0.86rem; color: var(--text-2); transition: color 0.3s; }
+
+/* =========================================
+   INFO
+   ========================================= */
+
 .conf-info {
   margin-top: 24px;
   background: var(--bg-3);
@@ -92,9 +150,17 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
+  transition: background 0.3s, border-color 0.3s;
 }
-.conf-info p { font-size: 0.82rem; color: var(--text-2); line-height: 1.6; text-align: left; }
+
+.conf-info p { font-size: 0.82rem; color: var(--text-2); line-height: 1.6; text-align: left; transition: color 0.3s; }
+
+/* =========================================
+   ACTIONS
+   ========================================= */
+
 .conf-actions { display: flex; gap: 15px; margin-top: 25px; }
+
 .btn-download {
   flex: 1; padding: 14px;
   border-radius: 12px;
@@ -107,6 +173,7 @@
   transition: all 0.25s;
 }
 .btn-download:hover { border-color: var(--orange); color: var(--orange); }
+
 .btn-back {
   flex: 1; padding: 14px;
   border-radius: 12px;
@@ -120,44 +187,7 @@
   box-shadow: 0 6px 20px var(--orange-glow);
 }
 .btn-back:hover { background: var(--orange-dark); transform: translateY(-2px); }
-.conf-loading {
-  min-height: 100vh;
-  display: flex; flex-direction: column;
-  align-items: center; justify-content: center;
-  background: var(--bg); gap: 20px; color: var(--text-2);
-  font-family: 'DM Sans', sans-serif;
-}
-.spinner {
-  width: 44px; height: 44px;
-  border: 3px solid var(--border-2);
-  border-top-color: var(--orange);
-  border-radius: 50%;
-  animation: spin3 0.8s linear infinite;
-}
-@keyframes spin3 { to { transform: rotate(360deg); } }
-.signature-preview-section {
-  background: var(--bg-3);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 15px;
-  margin-bottom: 20px;
-  text-align: center;
-}
-.signature-preview-section h3 {
-  font-family: 'Syne', sans-serif;
-  font-size: 0.82rem; font-weight: 800;
-  color: var(--orange);
-  text-transform: uppercase; letter-spacing: 1.5px;
-  margin-bottom: 12px;
-}
-.signature-preview-img {
-  max-width: 250px;
-  max-height: 80px;
-  border: 1px solid var(--border-2);
-  border-radius: 8px;
-  padding: 5px;
-  background: white;
-}
+
 .btn-signature {
   flex: 1; padding: 14px;
   border-radius: 12px;
@@ -171,9 +201,68 @@
   box-shadow: 0 6px 20px var(--orange-glow);
 }
 .btn-signature:hover { transform: translateY(-2px); filter: brightness(1.05); }
+
+/* =========================================
+   LOADING
+   ========================================= */
+
+.conf-loading {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  background: var(--bg); gap: 20px; color: var(--text-2);
+  font-family: 'DM Sans', sans-serif;
+  transition: background 0.3s;
+}
+
+.spinner {
+  width: 44px; height: 44px;
+  border: 3px solid var(--border-2);
+  border-top-color: var(--orange);
+  border-radius: 50%;
+  animation: spin3 0.8s linear infinite;
+}
+
+@keyframes spin3 { to { transform: rotate(360deg); } }
+
+/* =========================================
+   SIGNATURE PREVIEW
+   ========================================= */
+
+.signature-preview-section {
+  background: var(--bg-3);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 15px;
+  margin-bottom: 20px;
+  text-align: center;
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.signature-preview-section h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.82rem; font-weight: 800;
+  color: var(--orange);
+  text-transform: uppercase; letter-spacing: 1.5px;
+  margin-bottom: 12px;
+}
+
+.signature-preview-img {
+  max-width: 250px;
+  max-height: 80px;
+  border: 1px solid var(--border-2);
+  border-radius: 8px;
+  padding: 5px;
+  background: white;
+}
+
+/* =========================================
+   SIGNATURE MODAL
+   ========================================= */
+
 .signature-modal-overlay {
   position: fixed;
-  top: 0; left: 0; right: 0; bottom: 0;
+  inset: 0;
   background: rgba(0,0,0,0.85);
   backdrop-filter: blur(8px);
   display: flex;
@@ -182,7 +271,9 @@
   z-index: 1000;
   animation: fadeIn 0.3s ease;
 }
+
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
 .signature-modal {
   background: var(--bg-2);
   border: 1px solid var(--border-2);
@@ -191,14 +282,25 @@
   max-width: 650px;
   width: 90%;
   text-align: center;
-  animation: slideUp 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  animation: slideUp 0.4s cubic-bezier(0.68,-0.55,0.265,1.55);
+  transition: background 0.3s, border-color 0.3s;
 }
+
 @keyframes slideUp {
   from { opacity: 0; transform: translateY(50px) scale(0.95); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
 }
-.signature-modal h3 { font-family: 'Syne', sans-serif; font-size: 1.8rem; color: var(--text); margin-bottom: 10px; }
+
+.signature-modal h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.8rem;
+  color: var(--text);
+  margin-bottom: 10px;
+  transition: color 0.3s;
+}
+
 .signature-modal p { color: var(--text-2); margin-bottom: 25px; }
+
 .signature-canvas {
   background: white;
   border: 2px solid var(--orange);
@@ -208,31 +310,41 @@
   height: auto;
   margin-bottom: 20px;
 }
+
 .signature-buttons { display: flex; gap: 15px; justify-content: center; margin-bottom: 20px; }
+
 .btn-clear, .btn-save-sign, .btn-confirm, .btn-close {
   padding: 10px 24px;
   border-radius: 10px;
   font-weight: 600;
   cursor: pointer;
   transition: 0.2s;
+  font-family: 'DM Sans', sans-serif;
 }
+
 .btn-clear {
   background: var(--bg-3);
   border: 1px solid var(--border-2);
   color: var(--text-2);
+  transition: all 0.2s;
 }
 .btn-clear:hover { border-color: var(--orange); color: var(--orange); }
-.btn-save-sign, .btn-confirm {
+
+.btn-save-sign,
+.btn-confirm {
   background: linear-gradient(135deg, var(--orange), var(--orange-dark));
   border: none;
   color: white;
 }
 .btn-save-sign:hover, .btn-confirm:hover { transform: translateY(-2px); }
+
 .signature-confirm {
   margin-top: 20px;
   padding: 20px;
   border-top: 1px solid var(--border);
+  transition: border-color 0.3s;
 }
+
 .signature-confirm img {
   max-width: 250px;
   max-height: 80px;
@@ -241,6 +353,7 @@
   border-radius: 8px;
   padding: 5px;
 }
+
 .btn-close {
   margin-top: 20px;
   background: transparent;
@@ -249,6 +362,11 @@
   width: 100%;
 }
 .btn-close:hover { border-color: var(--orange); color: var(--orange); }
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
 @media (max-width: 600px) {
   .conf-card { padding: 30px 20px; }
   .conf-actions { flex-direction: column; }

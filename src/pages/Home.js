@@ -4,13 +4,14 @@ import "./Home.css";
 import Login from "./Login";
 import logoLight from "../assets/logo-black.png";
 import logoDark from "../assets/logo-white.png";
+
 /* ============================================================
    DATA — TOUTES LES VOITURES
    ============================================================ */
 const cars = {
   auto: [
     {
-      name:"Peugeot 308 GT", price:9000, brand:"Peugeot", year:"2023", fuel:"Essence", seats:5, color:"Blanc", trunk:470,
+      name:"Peugeot 308 GT", price:9000, brand:"Peugeot", year:"2023", fuel:"Essence", seats:5, color:"Vert", trunk:470,
       img:"https://images.unsplash.com/photo-1686464904082-3e54b3179184?w=600",
       gallery:[
         { url:"https://images.unsplash.com/photo-1686464904082-3e54b3179184?w=900", label:"Extérieur" },
@@ -19,7 +20,7 @@ const cars = {
       ]
     },
     {
-      name:"Toyota Corolla Hybrid", price:12000, brand:"Toyota", year:"2024", fuel:"Hybride", seats:5, color:"Blanc", trunk:361,
+      name:"Toyota Corolla Hybrid", price:7500, brand:"Toyota", year:"2024", fuel:"Hybride", seats:5, color:"Blanc", trunk:361,
       img:"https://images.unsplash.com/photo-1638618164682-12b986ec2a75?w=600",
       gallery:[
         { url:"https://images.unsplash.com/photo-1638618164682-12b986ec2a75?w=900", label:"Extérieur" },
@@ -28,7 +29,7 @@ const cars = {
       ]
     },
     {
-      name:"VW Golf 8 R-Line", price:14000, brand:"VW", year:"2023", fuel:"Essence", seats:5, color:"Gris", trunk:380,
+      name:"VW Golf 8 R-Line", price:12000, brand:"VW", year:"2023", fuel:"Essence", seats:5, color:"Gris", trunk:380,
       img:"https://tse3.mm.bing.net/th/id/OIP.ClNy4N4Pj87yD9IXbZkzpgHaE8?rs=1&pid=ImgDetMain&o=7&rm=3",
       gallery:[
         { url:"https://tse3.mm.bing.net/th/id/OIP.ClNy4N4Pj87yD9IXbZkzpgHaE8?rs=1&pid=ImgDetMain&o=7&rm=3", label:"Extérieur" },
@@ -37,7 +38,7 @@ const cars = {
       ]
     },
     {
-      name:"Citroen C3", price:18000, brand:"Citroen", year:"2022", fuel:"Essence", seats:5, color:"Noir", trunk:480,
+      name:"Citroen C3", price:8200, brand:"Citroen", year:"2022", fuel:"Essence", seats:5, color:"Gris", trunk:480,
       img:"https://tse2.mm.bing.net/th/id/OIP.pZycyiG1JI2pG3Qscb-CHAHaE8?rs=1&pid=ImgDetMain&o=7&rm=3",
       gallery:[
         { url:"https://tse2.mm.bing.net/th/id/OIP.pZycyiG1JI2pG3Qscb-CHAHaE8?rs=1&pid=ImgDetMain&o=7&rm=3", label:"Extérieur" },
@@ -46,7 +47,7 @@ const cars = {
       ]
     },
     {
-      name:"Range Rover Sport", price:22000, brand:"Land Rover", year:"2024", fuel:"Diesel", seats:5, color:"Blanc", trunk:780,
+      name:"Range Rover Sport", price:23000, brand:"Land Rover", year:"2024", fuel:"Diesel", seats:5, color:"Blanc", trunk:780,
       img:"https://images.unsplash.com/photo-1690801577571-8649d808103d?w=600",
       gallery:[
         { url:"https://images.unsplash.com/photo-1690801577571-8649d808103d?w=900", label:"Extérieur" },
@@ -55,7 +56,7 @@ const cars = {
       ]
     },
     {
-      name:"Opel Mokka", price:21000, brand:"Opel", year:"2023", fuel:"Essence", seats:5, color:"Gris", trunk:380,
+      name:"Opel Mokka", price:13000, brand:"Opel", year:"2023", fuel:"Essence", seats:5, color:"Vert Pistache", trunk:380,
       img:"https://img.itautomotive.fr/image/?apikey=e0510064ccc8c67347072c7ad88097c9&url=cdn.bymycar.eu/fr-bo/assets/images/vehicles/vo/1015094/68c7df6340e35.jpg&w=400&h=350&bg=FFFFFF&output=webp&q=75",
       gallery:[
         { url:"https://img.itautomotive.fr/image/?apikey=e0510064ccc8c67347072c7ad88097c9&url=cdn.bymycar.eu/fr-bo/assets/images/vehicles/vo/1015094/68c7df6340e35.jpg&w=400&h=350&bg=FFFFFF&output=webp&q=75", label:"Extérieur" },
@@ -64,7 +65,7 @@ const cars = {
       ]
     },
     {
-      name:"Suzuki Ignis", price:30000, brand:"Suzuki", year:"2024", fuel:"Électrique", seats:5, color:"Blanc", trunk:594,
+      name:"Suzuki Ignis", price:9000, brand:"Suzuki", year:"2024", fuel:"Électrique", seats:5, color:"Blanc", trunk:594,
       img:"https://tse3.mm.bing.net/th/id/OIP.u5hmigMrpC1tN3MdGtSfHQHaEc?w=750&h=450&rs=1&pid=ImgDetMain&o=7&rm=3",
       gallery:[
         { url:"https://tse3.mm.bing.net/th/id/OIP.u5hmigMrpC1tN3MdGtSfHQHaEc?w=750&h=450&rs=1&pid=ImgDetMain&o=7&rm=3", label:"Extérieur" },
@@ -73,7 +74,7 @@ const cars = {
       ]
     },
     {
-      name:"Fiat 500", price:19000, brand:"Fiat", year:"2021", fuel:"Essence", seats:5, color:"Noir", trunk:370,
+      name:"Fiat 500", price:8000, brand:"Fiat", year:"2021", fuel:"Essence", seats:4, color:"Blanc", trunk:370,
       img:"https://tse2.mm.bing.net/th/id/OIP.804JMCOy2am15PTt4bPubAHaD8?pid=ImgDet&w=474&h=252&rs=1&o=7&rm=3",
       gallery:[
         { url:"https://tse3.mm.bing.net/th/id/OIP.Qc38NbfWQT_HrBswJ4FBAQHaE8?pid=ImgDet&w=474&h=316&rs=1&o=7&rm=3", label:"Extérieur" },
@@ -82,7 +83,7 @@ const cars = {
       ]
     },
     {
-      name:"Hyundai Tucson", price:17000, brand:"Hyundai", year:"2024", fuel:"Hybride", seats:5, color:"Blanc", trunk:620,
+      name:"Hyundai Tucson", price:17000, brand:"Hyundai", year:"2024", fuel:"Hybride", seats:5, color:"Marron", trunk:620,
       img:"https://www.specialistvehicles.com/images/listing_photos//medium_1737_hyundai_tucson_atuo_hybrid_21_bronze_2.jpg",
       gallery:[
         { url:"https://www.specialistvehicles.com/images/listing_photos//medium_1737_hyundai_tucson_atuo_hybrid_21_bronze_6.jpg", label:"Extérieur" },
@@ -91,7 +92,7 @@ const cars = {
       ]
     },
     {
-      name:"Kia Sportage", price:16400, brand:"Kia", year:"2023", fuel:"Essence", seats:5, color:"Rouge", trunk:587,
+      name:"Kia Sportage", price:16400, brand:"Kia", year:"2023", fuel:"Essence", seats:5, color:"Vert kaki", trunk:587,
       img:"https://tse3.mm.bing.net/th/id/OIP.pl_IUJkCAO9cA6u7eDZtPwHaEP?rs=1&pid=ImgDetMain&o=7&rm=3",
       gallery:[
         { url:"https://cdn.syarah.com/photos-thumbs/online-v1/0x426/online/posts/219068/orignal-1729537596-231.jpg", label:"Extérieur" },
@@ -109,7 +110,7 @@ const cars = {
       ]
     },
     {
-      name:"Ford Puma", price:15600, brand:"Ford", year:"2023", fuel:"Diesel", seats:5, color:"Rouge", trunk:456,
+      name:"Ford Puma", price:12000, brand:"Ford", year:"2023", fuel:"Diesel", seats:5, color:"Gris", trunk:456,
       img:"https://tse1.mm.bing.net/th/id/OIP.beBN5sMUMmwBUkrH7sHqFgAAAA?w=400&h=267&rs=1&pid=ImgDetMain&o=7&rm=3",
       gallery:[
         { url:"https://tse1.mm.bing.net/th/id/OIP.beBN5sMUMmwBUkrH7sHqFgAAAA?w=400&h=267&rs=1&pid=ImgDetMain&o=7&rm=3", label:"Extérieur" },
@@ -118,12 +119,12 @@ const cars = {
       ]
     },
     {
-      name:"Nissan Qashqai", price:15000, brand:"Nissan", year:"2023", fuel:"Hybride", seats:5, color:"Blanc", trunk:504,
-      img:"https://images.unsplash.com/photo-1590362891991-f776e747a588?w=600",
+      name:"Ibiza", price:12000, brand:"Ibiza", year:"2025", fuel:"Hybride", seats:5, color:"Blanc", trunk:504,
+      img:"https://tse4.mm.bing.net/th/id/OIP.lmDJqAism_2725tRbdTJHgHaEK?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
       gallery:[
-        { url:"https://images.unsplash.com/photo-1590362891991-f776e747a588?w=900", label:"Extérieur" },
-        { url:"https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=900", label:"Intérieur" },
-        { url:"https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=900", label:"Profil" }
+        { url:"https://tse4.mm.bing.net/th/id/OIP.lmDJqAism_2725tRbdTJHgHaEK?r=0&rs=1&pid=ImgDetMain&o=7&rm=3", label:"Extérieur" },
+        { url:"https://th.bing.com/th?id=OIF.NFw%2fdKvFP7VrJGMbS%2bIjUw&r=0&rs=1&pid=ImgDetMain&o=7&rm=3", label:"Intérieur" },
+        { url:"https://tse2.mm.bing.net/th/id/OIP.-3VE6OPlDMuHaT99E040UAHaFj?r=0&rs=1&pid=ImgDetMain&o=7&rm=3", label:"Profil" }
       ]
     },
     {
@@ -136,7 +137,7 @@ const cars = {
       ]
     },
     {
-      name:"Volvo XC40", price:23000, brand:"Volvo", year:"2023", fuel:"Électrique", seats:5, color:"Bleu", trunk:452,
+      name:"Volvo XC40", price:23000, brand:"Volvo", year:"2025", fuel:"Électrique", seats:5, color:"Bleu", trunk:452,
       img:"https://tse2.mm.bing.net/th/id/OIP.I_Ihlr1chmCTVXEWDOQnWgHaE8?rs=1&pid=ImgDetMain&o=7&rm=3",
       gallery:[
         { url:"https://smartcdn.gprod.postmedia.digital/driving/wp-content/uploads/2022/10/IMG_5311-scaled.jpg", label:"Extérieur" },
@@ -145,7 +146,7 @@ const cars = {
       ]
     },
     {
-      name:"Skoda Superb", price:30000, brand:"Skoda", year:"2024", fuel:"Essence", seats:5, color:"Blanc", trunk:500,
+      name:"Skoda Superb", price:19500, brand:"Skoda", year:"2024", fuel:"Essence", seats:5, color:"Gris foncé", trunk:500,
       img:"https://tse3.mm.bing.net/th/id/OIP.E7gOSl6x_zHAzo8DKUuwfAHaEI?w=2329&h=1301&rs=1&pid=ImgDetMain&o=7&rm=3",
       gallery:[
         { url:"https://tse3.mm.bing.net/th/id/OIP.ExrsuPHz2xcN1B1PVzIYIwHaHa?pid=ImgDet&w=474&h=474&rs=1&o=7&rm=3", label:"Extérieur" },
@@ -154,7 +155,7 @@ const cars = {
       ]
     },
     {
-      name:"Renault Captur", price:27000, brand:"Renault", year:"2024", fuel:"Hybride", seats:5, color:"Gris", trunk:612,
+      name:"Renault Captur", price:9000, brand:"Renault", year:"2024", fuel:"Hybride", seats:5, color:"Rouge", trunk:612,
       img:"https://tse2.mm.bing.net/th/id/OIP.TejgAA6UclJZ9theRPPO9QHaE8?rs=1&pid=ImgDetMain&o=7&rm=3",
       gallery:[
         { url:"https://tse1.mm.bing.net/th/id/OIP.gnxYLcgbOUJpebiezvXGBgHaE7?rs=1&pid=ImgDetMain&o=7&rm=3", label:"Extérieur" },
@@ -163,7 +164,7 @@ const cars = {
       ]
     },
     {
-      name:"Mercedes GLC", price:26000, brand:"Mercedes", year:"2024", fuel:"Diesel", seats:5, color:"Gris", trunk:620,
+      name:"Mercedes GLC", price:30000, brand:"Mercedes", year:"2024", fuel:"Diesel", seats:5, color:"Blanc", trunk:620,
       img:"https://tse1.mm.bing.net/th/id/OIP.u0sjKSvx4IOtaJZ3fi4oxQHaE7?rs=1&pid=ImgDetMain&o=7&rm=3",
       gallery:[
         { url:"https://tse1.mm.bing.net/th/id/OIP.u0sjKSvx4IOtaJZ3fi4oxQHaE7?rs=1&pid=ImgDetMain&o=7&rm=3", label:"Extérieur" },
@@ -179,7 +180,7 @@ const cars = {
       gallery:[
         { url:"https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=900", label:"Extérieur" },
         { url:"https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=900", label:"Intérieur" },
-        { url:"https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=900", label:"Tableau de bord" }
+        { url:"https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=900", label:"Détails" }
       ]
     },
     {
@@ -444,9 +445,6 @@ function CustomCalendar({ startDate, endDate, onStartChange, onEndChange, onClos
 /* ============================================================
    HISTORIQUE MODAL
    ============================================================ */
-/* ============================================================
-   HISTORIQUE MODAL - DESIGN MODERNE & ÉLÉGANT
-   ============================================================ */
 function HistoriqueModal({ onClose, darkMode }) {
   const [visible, setVisible] = useState(false);
   const [filter, setFilter] = useState("toutes");
@@ -464,7 +462,6 @@ function HistoriqueModal({ onClose, darkMode }) {
     ? SAMPLE_HISTORY 
     : SAMPLE_HISTORY.filter(r => r.statut === filter);
 
-  // Helper pour formater les dates en français lisible
   const formatDateFrench = (dateStr) => {
     if (!dateStr) return "";
     const [day, month, year] = dateStr.split("/");
@@ -472,7 +469,6 @@ function HistoriqueModal({ onClose, darkMode }) {
     return `${parseInt(day)} ${months[parseInt(month) - 1]} ${year}`;
   };
 
-  // Calculer le nombre de jours entre deux dates
   const getDaysCount = (start, end) => {
     const parseDate = (str) => {
       const [d, m, y] = str.split("/");
@@ -531,7 +527,6 @@ function HistoriqueModal({ onClose, darkMode }) {
                 key={r.id} 
                 style={{ animationDelay: `${i * 0.05}s` }}
               >
-                {/* Image de la voiture */}
                 <div className="hc-image">
                   <img src={r.img} alt={r.car} loading="lazy" />
                   <div className="hc-statut" style={{
@@ -543,7 +538,6 @@ function HistoriqueModal({ onClose, darkMode }) {
                   </div>
                 </div>
 
-                {/* Contenu principal */}
                 <div className="hc-content">
                   <div className="hc-header">
                     <div className="hc-title">
@@ -553,7 +547,6 @@ function HistoriqueModal({ onClose, darkMode }) {
                     <div className="hc-id">#{r.id}</div>
                   </div>
 
-                  {/* Dates de réservation - mises en avant */}
                   <div className="hc-dates">
                     <div className="hc-date-range">
                       <div className="hc-date-item">
@@ -579,7 +572,6 @@ function HistoriqueModal({ onClose, darkMode }) {
                     </div>
                   </div>
 
-                  {/* Détails supplémentaires */}
                   <div className="hc-details">
                     <div className="hc-detail-item">
                       <span>⛽</span>
@@ -599,7 +591,6 @@ function HistoriqueModal({ onClose, darkMode }) {
                     </div>
                   </div>
 
-                  {/* Avis si présent */}
                   {r.rating > 0 && r.comment && (
                     <div className="hc-review">
                       <div className="hc-stars">
@@ -626,12 +617,118 @@ function HistoriqueModal({ onClose, darkMode }) {
 /* ============================================================
    MON COMPTE MODAL
    ============================================================ */
+function MettreAJourModal({ onClose, onBack }) {
+  const [visible, setVisible] = useState(false);
+  const [username, setUsername] = useState("user_dz");
+  const [nom, setNom] = useState("Walid K.");
+  const [photo, setPhoto] = useState(null);
+  const fileInputRef = useRef(null);
+
+  useEffect(() => { setTimeout(() => setVisible(true), 10); }, []);
+
+  const close = () => { setVisible(false); setTimeout(onClose, 380); };
+  const back  = () => { setVisible(false); setTimeout(onBack,  380); };
+
+  const handleSave = () => { back(); };
+
+  const handleFileChange = (e) => {
+    const file = e.target.files[0];
+    if (file) setPhoto(URL.createObjectURL(file));
+  };
+
+  return (
+    <div
+      className={`hist-overlay${visible ? " hist-overlay-visible" : ""}`}
+      onClick={back}
+    >
+      <div
+        className={`hist-modal compte-modal${visible ? " hist-modal-visible" : ""}`}
+        onClick={e => e.stopPropagation()}
+      >
+        <div className="hist-header">
+          <div className="hist-header-left">
+          
+            <div><h2>Mettre à jour mon profil</h2></div>
+          </div>
+          <button className="hist-close" onClick={close}>✕</button>
+        </div>
+
+        <div className="update-avatar-wrap">
+          <div
+            className="compte-avatar"
+            style={photo ? {
+              backgroundImage: `url(${photo})`,
+              backgroundSize: "cover",
+              backgroundPosition: "center"
+            } : {}}
+          >
+            {!photo && "DZ"}
+          </div>
+          <div className="update-photo-btns">
+            <button className="cb-photo" onClick={() => fileInputRef.current.click()}>
+              Choisir une photo
+            </button>
+            <button className="cb-photo">Prendre une photo</button>
+          </div>
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="image/*"
+            style={{ display: "none" }}
+            onChange={handleFileChange}
+          />
+        </div>
+
+        <div className="update-fields">
+          <div className="update-field">
+            <label>Nom d'utilisateur</label>
+            <input
+              type="text"
+              value={username}
+              onChange={e => setUsername(e.target.value)}
+              placeholder="@username"
+            />
+          </div>
+          <div className="update-field">
+            <label>Nom complet</label>
+            <input
+              type="text"
+              value={nom}
+              onChange={e => setNom(e.target.value)}
+              placeholder="Votre nom"
+            />
+          </div>
+        </div>
+
+        <div className="compte-btns">
+          <button className="cb-deco" onClick={back}>Annuler</button>
+          <button className="cb-update" onClick={handleSave}>Enregistrer</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ============================================================
+   MON COMPTE MODAL
+   ============================================================ */
 function MonCompteModal({ onClose, favorites, onOpenCar }) {
   const navigate = useNavigate();
   const [visible, setVisible] = useState(false);
+  const [showUpdate, setShowUpdate] = useState(false);
+
   useEffect(()=>{ setTimeout(()=>setVisible(true),10); },[]);
   const close = ()=>{ setVisible(false); setTimeout(onClose,380); };
   const recent = SAMPLE_HISTORY.slice(0,3);
+
+  if (showUpdate) {
+    return (
+      <MettreAJourModal
+        onClose={onClose}
+        onBack={() => setShowUpdate(false)}
+      />
+    );
+  }
 
   return (
     <div className={`hist-overlay${visible?" hist-overlay-visible":""}`} onClick={close}>
@@ -655,20 +752,10 @@ function MonCompteModal({ onClose, favorites, onOpenCar }) {
         </div>
         <div className="compte-btns">
           <button className="cb-deco" onClick={()=>navigate("/login")}>Déconnexion</button>
-          <button className="cb-update">Mettre à jour mon profil</button>
+          {/* ✅ onClick ajouté ici — c'était le seul problème */}
+          <button className="cb-update" onClick={()=>setShowUpdate(true)}>Mettre à jour mon profil</button>
         </div>
-        <div className="compte-section">
-          <div className="cs-title"><span>📅</span> Réservations récentes</div>
-          {recent.map((r,i)=>(
-            <div className="cs-row" key={i}>
-              <img src={r.img} alt={r.car} />
-              <div>
-                <strong>Réservation #{r.id}</strong>
-                <span>{r.car} — <em style={{color:STATUT_COLOR[r.statut]}}>{r.statut.charAt(0).toUpperCase()+r.statut.slice(1)}</em> ({r.end})</span>
-              </div>
-            </div>
-          ))}
-        </div>
+
         {favorites.length>0 && (
           <div className="compte-section">
             <div className="cs-title"><span>❤️</span> Favoris <span className="cs-badge">{favorites.length}</span></div>
@@ -684,7 +771,6 @@ function MonCompteModal({ onClose, favorites, onOpenCar }) {
     </div>
   );
 }
-
 /* ============================================================
    HOME
    ============================================================ */
@@ -707,6 +793,7 @@ export default function Home() {
   const [openFaq, setOpenFaq] = useState(null);
   const [modalVisible, setModalVisible] = useState(false);
   const [toast, setToast] = useState("");
+  // ✅ FIX: darkMode démarre à true (mode sombre par défaut)
   const [darkMode, setDarkMode] = useState(true);
   const [userRating, setUserRating] = useState(0);
   const [hoverRating, setHoverRating] = useState(0);
@@ -729,8 +816,10 @@ export default function Home() {
     return ()=>window.removeEventListener("scroll",fn);
   },[]);
 
+  // ✅ FIX: applique data-theme sur <html> ET sauvegarde dans localStorage
   useEffect(()=>{
-    document.documentElement.setAttribute("data-theme", darkMode?"dark":"light");
+    document.documentElement.setAttribute("data-theme", darkMode ? "dark" : "light");
+    localStorage.setItem("theme", darkMode ? "dark" : "light");
   },[darkMode]);
 
   useEffect(()=>{
@@ -809,7 +898,9 @@ export default function Home() {
 
   const galLabels = ["Vue extérieure", "Intérieur", "Détail / Finition"];
 
-  // FONCTION MODIFIÉE POUR LE BOUTON RÉSERVER - REDIRECTION VERS /RESERVATION
+  // ✅ logo correct : logo-black en mode clair, logo-white en mode sombre
+  const currentLogo = darkMode ? logoDark : logoLight;
+
   const handleReserveClick = () => {
     if (!startDate || !endDate) {
       showToast("⚠️ Veuillez choisir vos dates via le calendrier");
@@ -819,15 +910,8 @@ export default function Home() {
       showToast("⚠️ Veuillez sélectionner un véhicule");
       return;
     }
-    
-    // Sauvegarder les données dans localStorage
     localStorage.setItem("selectedCar", JSON.stringify(selectedCar));
-    localStorage.setItem("rentalDates", JSON.stringify({ 
-      start: startDate, 
-      end: endDate 
-    }));
-    
-    // Rediriger vers la page de réservation
+    localStorage.setItem("rentalDates", JSON.stringify({ start: startDate, end: endDate }));
     navigate("/reservation");
   };
 
@@ -867,23 +951,15 @@ export default function Home() {
 
       {/* NAVBAR */}
       <nav className="navbar" style={{background:scrollY>50?"var(--nav-bg-solid)":"rgba(0,0,0,0.25)"}}>
-        <div
-  className="logo"
-  onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
->
-  <img
-    src={darkMode ? logoDark : logoLight}
-    alt="CARLOC"
-    style={{
-      height: "65px",
-      width: "auto",
-      cursor: "pointer",
-      transition: "transform 0.3s ease",
-    }}
-    onMouseOver={(e) => (e.currentTarget.style.transform = "scale(1.05)")}
-    onMouseOut={(e) => (e.currentTarget.style.transform = "scale(1)")}
-  />
-</div>
+        <div className="logo" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
+          <img
+            src={currentLogo}
+            alt="CARLOC"
+            style={{ height: "65px", width: "auto", cursor: "pointer", transition: "transform 0.3s ease" }}
+            onMouseOver={(e) => (e.currentTarget.style.transform = "scale(1.05)")}
+            onMouseOut={(e) => (e.currentTarget.style.transform = "scale(1)")}
+          />
+        </div>
         <div className="nav-links">
           <span onClick={()=>window.scrollTo({top:0,behavior:"smooth"})}>Accueil</span>
           <span onClick={()=>navigate("/login")}>Login</span>
@@ -903,20 +979,15 @@ export default function Home() {
         <div className="menu-overlay" onClick={()=>setShowMenu(false)}>
           <div className="side-menu menu-open" onClick={e=>e.stopPropagation()}>
             <div className="menu-header">
-             <div className="menu-logo" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
-  <img
-    src={darkMode ? logoDark : logoLight}
-    alt="CARLOC"
-    style={{
-      height: "65px",
-      width: "auto",
-      cursor: "pointer",
-      transition: "transform 0.3s ease",
-    }}
-    onMouseOver={(e) => (e.currentTarget.style.transform = "scale(1.08)")}
-    onMouseOut={(e) => (e.currentTarget.style.transform = "scale(1)")}
-  />
-</div>
+              <div className="menu-logo" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
+                <img
+                  src={currentLogo}
+                  alt="CARLOC"
+                  style={{ height: "65px", width: "auto", cursor: "pointer", transition: "transform 0.3s ease" }}
+                  onMouseOver={(e) => (e.currentTarget.style.transform = "scale(1.08)")}
+                  onMouseOut={(e) => (e.currentTarget.style.transform = "scale(1)")}
+                />
+              </div>
               <button className="close-btn" onClick={()=>setShowMenu(false)}>✕</button>
             </div>
             <div className="ms">
@@ -1074,13 +1145,11 @@ export default function Home() {
         <div className={`details-overlay${modalVisible?" overlay-visible":""}`} onClick={closeModal}>
           <div className={`details-modal${modalVisible?" modal-visible":""}`} onClick={e=>e.stopPropagation()}>
 
-            {/* TOP */}
             <div className="modal-top">
               <div className="modal-top-left"><span className="modal-info-label">Informations</span></div>
               <button className="close-x" onClick={closeModal}>✕</button>
             </div>
 
-            {/* BANNER */}
             <div className="modal-banner">
               <h3 className="mb-title">{selectedCar.name}</h3>
               <div className="banner-specs">
@@ -1090,7 +1159,6 @@ export default function Home() {
               </div>
             </div>
 
-            {/* INFO LIST */}
             <div className="modal-info-list">
               <div className="info-row"><span className="ir-icon">🚗</span><span>{cars.auto.find(c=>c.name===selectedCar.name)?"Automatique":"Manuelle"}</span></div>
               <div className="info-row"><span className="ir-icon">🏢</span><span>{selectedCar.brand}</span></div>
@@ -1098,14 +1166,12 @@ export default function Home() {
               <div className="info-row"><span className="ir-icon">📅</span><span>{selectedCar.year}</span></div>
             </div>
 
-            {/* PRICING */}
             <div className="modal-pricing">
               <div className="price-col"><span className="pc-label">Coût / jour :</span><span className="pc-val orange">{selectedCar.price.toLocaleString()} DA/jour</span></div>
               <div className="price-col"><span className="pc-label">Km inclus :</span><span className="pc-val">200 km</span></div>
               <div className="price-col"><span className="pc-label">Frais supp. :</span><span className="pc-val">20 DA/km</span></div>
             </div>
 
-            {/* GALERIE */}
             <div className="modal-gallery-section">
               <div className="gal-hero-wrap" onClick={()=>openLightbox(activeGalIdx)}>
                 <img
@@ -1139,7 +1205,6 @@ export default function Home() {
               </div>
             </div>
 
-            {/* DATES */}
             <div className="modal-dates">
               <div className="dates-row">
                 <div className="date-field" onClick={()=>setShowCalendar(true)}>
@@ -1161,7 +1226,6 @@ export default function Home() {
               )}
             </div>
 
-            {/* REVIEWS */}
             <div className="modal-reviews">
               <h4>Avis des clients</h4>
               {comments.map((c,i)=>(
@@ -1193,7 +1257,6 @@ export default function Home() {
               </div>
             </div>
 
-            {/* CONDITIONS */}
             <div className="modal-conditions">
               <p>* Assurance tous risques incluse. Franchise 50 000 DA. Le véhicule doit être rendu avec le plein.</p>
               <button className="conditions-link" onClick={()=>setShowConditions(!showConditions)}>
@@ -1207,7 +1270,6 @@ export default function Home() {
               )}
             </div>
 
-            {/* BOUTON RÉSERVER MODIFIÉ */}
             <div className="modal-cta">
               <button className="btn-reserver" onClick={handleReserveClick}>
                 {total ? `Réserver · ${total.toLocaleString()} DA` : "Réserver maintenant"}
@@ -1241,18 +1303,13 @@ export default function Home() {
       <section className="contact-section">
         <div className="contact-card">
           <div className="contact-info">
-         <div className="contact-logo">
-  <img
-    src={darkMode ? logoDark : logoLight}
-    alt="CARLOC"
-    style={{
-      height: "65px",
-      width: "auto",
-      objectFit: "contain",
-      cursor: "pointer"
-    }}
-  />
-</div>
+            <div className="contact-logo">
+              <img
+                src={currentLogo}
+                alt="CARLOC"
+                style={{ height: "65px", width: "auto", objectFit: "contain", cursor: "pointer" }}
+              />
+            </div>
             <h3>Contact & Support</h3>
             <div className="contact-items">
               {[["📍","Béjaïa, Bougie, Algérie"],["📞","+213 7 94 63 61 56"],["📧","contact@carloc.dz"],["🕐","Lun–Sam · 8h–20h"]].map(([ic,txt],i)=>(
@@ -1273,26 +1330,18 @@ export default function Home() {
       {/* FOOTER */}
       <footer className="footer">
         <div
-  className="logo"
-  onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-  style={{ display: "flex", alignItems: "center", gap: "8px", cursor: "pointer" }}
->
-  <img
-    src={darkMode ? logoDark : logoLight}
-    alt="CARLOC"
-    style={{
-      height: "65px",
-      width: "auto",
-      transition: "transform 0.3s ease",
-    }}
-    onMouseOver={(e) => (e.currentTarget.style.transform = "scale(1.08)")}
-    onMouseOut={(e) => (e.currentTarget.style.transform = "scale(1)")}
-  />
-
-  <span style={{ fontWeight: "800", letterSpacing: "2px" }}>
-   
-  </span>
-</div>
+          className="logo"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          style={{ display: "flex", alignItems: "center", gap: "8px", cursor: "pointer" }}
+        >
+          <img
+            src={currentLogo}
+            alt="CARLOC"
+            style={{ height: "65px", width: "auto", transition: "transform 0.3s ease" }}
+            onMouseOver={(e) => (e.currentTarget.style.transform = "scale(1.08)")}
+            onMouseOut={(e) => (e.currentTarget.style.transform = "scale(1)")}
+          />
+        </div>
         <div className="footer-bottom">© 2024 CARLOC · Tous droits réservés · Béjaïa, Algérie</div>
       </footer>
     </div>

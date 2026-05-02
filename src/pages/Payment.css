@@ -1,18 +1,59 @@
 @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap');
 
 /* =========================================
-   PAS DE :root ICI — on hérite du thème global
+   THÈME — variables définies localement
    ========================================= */
 
-/* ----- NAVBAR ----- */
+:root,
+[data-theme="dark"] {
+  --bg:           #080808;
+  --bg-2:         #111111;
+  --bg-3:         #181818;
+  --bg-4:         #202020;
+  --border:       #1e1e1e;
+  --border-2:     #2a2a2a;
+  --text:         #f0f0f0;
+  --text-2:       #a0a0a0;
+  --text-3:       #555555;
+  --nav-bg-solid: rgba(6,6,6,0.97);
+  --input-bg:     #1a1a1a;
+  --orange:       #ff7e20;
+  --orange-dark:  #e06810;
+  --orange-glow:  rgba(255,126,32,0.25);
+  --orange-bg:    rgba(255,126,32,0.08);
+}
+
+[data-theme="light"] {
+  --bg:           #f0f2f5;
+  --bg-2:         #ffffff;
+  --bg-3:         #f4f4f4;
+  --bg-4:         #e8e8e8;
+  --border:       #e0e0e0;
+  --border-2:     #d0d0d0;
+  --text:         #111111;
+  --text-2:       #555555;
+  --text-3:       #999999;
+  --nav-bg-solid: rgba(255,255,255,0.97);
+  --input-bg:     #f0f0f0;
+  --orange:       #ff7e20;
+  --orange-dark:  #e06810;
+  --orange-glow:  rgba(255,126,32,0.20);
+  --orange-bg:    rgba(255,126,32,0.10);
+}
+
+/* =========================================
+   NAVBAR
+   ========================================= */
+
 .payment-navbar {
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: var(--bg-2);
+  background: var(--nav-bg-solid);
   border-bottom: 1px solid var(--border-2);
-  backdrop-filter: blur(8px);
+  backdrop-filter: blur(16px);
   padding: 12px 20px;
+  transition: background 0.3s, border-color 0.3s;
 }
 
 .nav-container {
@@ -24,7 +65,7 @@
 }
 
 .nav-logo img {
-  height: 40px;
+  height: 48px;
   width: auto;
   display: block;
 }
@@ -42,6 +83,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
+  font-family: 'DM Sans', sans-serif;
 }
 
 .nav-back-btn:hover {
@@ -51,13 +93,17 @@
   transform: translateX(-2px);
 }
 
-/* ----- PAGE CONTENT (décallé pour ne pas être collé à la navbar) ----- */
+/* =========================================
+   PAGE
+   ========================================= */
+
 .payment-page {
   min-height: 100vh;
   background: var(--bg);
   padding: 40px 20px 60px;
   color: var(--text);
   font-family: 'DM Sans', sans-serif;
+  transition: background 0.3s, color 0.3s;
 }
 
 .payment-container {
@@ -65,60 +111,87 @@
   margin: auto;
 }
 
-/* STEPPER — même classes que Reservation */
+/* =========================================
+   STEPPER
+   ========================================= */
+
 .stepper {
   display: flex;
   align-items: center;
   justify-content: center;
   margin-bottom: 36px;
 }
+
 .step-item { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+
 .step-circle {
-  width: 38px; height: 38px; border-radius: 50%;
+  width: 38px; height: 38px;
+  border-radius: 50%;
   background: var(--bg-4);
   border: 2px solid var(--border-2);
   color: var(--text-2);
   font-weight: 700; font-size: 0.85rem;
   display: flex; align-items: center; justify-content: center;
-  font-family: 'Syne', sans-serif; transition: all 0.3s;
+  font-family: 'Syne', sans-serif;
+  transition: all 0.3s;
 }
+
 .step-done   { background: #22c55e !important; border-color: #22c55e !important; color: white !important; }
 .step-active { background: transparent !important; border-color: var(--orange) !important; color: var(--orange) !important; box-shadow: 0 0 0 3px var(--orange-glow); }
 .step-label  { font-size: 0.68rem; color: var(--text-2); text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap; }
 .step-label-active { color: var(--orange); font-weight: 700; }
-.step-line   { height: 2px; width: 60px; background: var(--border-2); margin: 0 6px 22px; flex-shrink: 0; }
+.step-line   { height: 2px; width: 60px; background: var(--border-2); margin: 0 6px 22px; flex-shrink: 0; transition: background 0.3s; }
 .step-line-done { background: #22c55e; }
 
-/* HEADER */
+/* =========================================
+   HEADER
+   ========================================= */
+
 .payment-header { text-align: center; margin-bottom: 30px; }
+
 .payment-header h1 {
   font-family: 'Syne', sans-serif;
-  font-size: 2rem; font-weight: 800; color: var(--text);
+  font-size: 2rem; font-weight: 800;
+  color: var(--text);
+  transition: color 0.3s;
 }
-.payment-header p { color: var(--text-2); margin-top: 6px; }
 
-/* GRID */
+.payment-header p { color: var(--text-2); margin-top: 6px; transition: color 0.3s; }
+
+/* =========================================
+   GRID
+   ========================================= */
+
 .payment-grid {
   display: grid;
   grid-template-columns: 1fr 1.2fr;
   gap: 25px;
 }
 
-/* SUMMARY */
+/* =========================================
+   SUMMARY
+   ========================================= */
+
 .payment-summary {
   background: var(--bg-2);
   border: 1px solid var(--border-2);
   border-radius: 16px;
   padding: 22px;
+  transition: background 0.3s, border-color 0.3s;
 }
+
 .summary-header {
   display: flex; justify-content: space-between; align-items: center;
   margin-bottom: 18px;
 }
+
 .summary-header h3 {
   font-family: 'Syne', sans-serif;
-  font-size: 1rem; font-weight: 800; color: var(--text);
+  font-size: 1rem; font-weight: 800;
+  color: var(--text);
+  transition: color 0.3s;
 }
+
 .res-id { color: var(--orange); font-size: 0.8rem; font-weight: 600; }
 
 .summary-car {
@@ -126,9 +199,11 @@
   margin-bottom: 16px;
   padding-bottom: 16px;
   border-bottom: 1px solid var(--border);
+  transition: border-color 0.3s;
 }
+
 .summary-car img { width: 80px; height: 56px; border-radius: 10px; object-fit: cover; }
-.summary-car h4 { font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 800; color: var(--text); margin-bottom: 3px; }
+.summary-car h4 { font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 800; color: var(--text); margin-bottom: 3px; transition: color 0.3s; }
 .summary-car p  { font-size: 0.78rem; color: var(--text-2); }
 
 .summary-dates {
@@ -137,13 +212,16 @@
   padding-bottom: 18px;
   border-bottom: 1px solid var(--border);
   font-size: 0.85rem; color: var(--text-2);
+  transition: border-color 0.3s, color 0.3s;
 }
 
 .summary-total {
   display: flex; justify-content: space-between; align-items: center;
   margin-bottom: 16px;
   font-size: 0.9rem; color: var(--text); font-weight: 600;
+  transition: color 0.3s;
 }
+
 .summary-total strong {
   font-family: 'Syne', sans-serif;
   font-size: 1.5rem; font-weight: 800; color: var(--orange);
@@ -156,23 +234,32 @@
   background: var(--bg-3);
   border: 1px solid var(--border);
   border-radius: 50px;
+  transition: background 0.3s, border-color 0.3s, color 0.3s;
 }
 
-/* FORM */
+/* =========================================
+   FORM
+   ========================================= */
+
 .payment-form {
   background: var(--bg-2);
   border: 1px solid var(--border-2);
   border-radius: 16px;
   padding: 22px;
+  transition: background 0.3s, border-color 0.3s;
 }
 
-/* METHODS */
+/* =========================================
+   METHODS
+   ========================================= */
+
 .methods-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
   margin-bottom: 22px;
 }
+
 .method-card {
   padding: 14px;
   background: var(--bg-3);
@@ -182,8 +269,11 @@
   color: var(--text-2);
   font-size: 0.85rem; font-weight: 500;
   transition: all 0.25s;
+  font-family: 'DM Sans', sans-serif;
 }
+
 .method-card:hover { border-color: var(--orange); color: var(--text); }
+
 .method-card.active {
   border-color: var(--orange);
   background: var(--orange-bg);
@@ -191,10 +281,16 @@
   font-weight: 600;
 }
 
-/* CARD FORM */
+/* =========================================
+   CARD FORM
+   ========================================= */
+
 .card-form { margin-bottom: 16px; }
+
 .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
-.form-group label { font-size: 0.72rem; color: var(--text-2); font-weight: 500; }
+
+.form-group label { font-size: 0.72rem; color: var(--text-2); font-weight: 500; transition: color 0.3s; }
+
 .form-group input,
 .card-form input {
   width: 100%;
@@ -206,21 +302,28 @@
   font-family: 'DM Sans', sans-serif;
   font-size: 0.88rem;
   outline: none;
-  transition: border-color 0.25s;
+  transition: border-color 0.25s, background 0.3s, color 0.3s;
 }
+
 .form-group input:focus,
 .card-form input:focus { border-color: var(--orange); }
+
 .form-group input::placeholder,
 .card-form input::placeholder { color: var(--text-3); }
+
 .form-row { display: flex; gap: 10px; }
 .form-row .form-group { flex: 1; }
 
-/* ERROR STYLES */
+/* =========================================
+   ERROR STYLES
+   ========================================= */
+
 .form-group input.error-input,
 .card-form input.error-input {
   border-color: #ef4444;
-  background-color: rgba(239, 68, 68, 0.05);
+  background-color: rgba(239,68,68,0.05);
 }
+
 .error-message {
   font-size: 0.7rem;
   color: #ef4444;
@@ -228,7 +331,10 @@
   font-weight: 500;
 }
 
-/* CHECKBOX LABEL */
+/* =========================================
+   CHECKBOX
+   ========================================= */
+
 .checkbox-label {
   display: flex;
   align-items: center;
@@ -238,14 +344,17 @@
   color: var(--text-2);
   cursor: pointer;
 }
+
 .checkbox-label input {
-  width: 18px;
-  height: 18px;
+  width: 18px; height: 18px;
   cursor: pointer;
   accent-color: var(--orange);
 }
 
-/* INFO BOX */
+/* =========================================
+   INFO BOX
+   ========================================= */
+
 .info-box {
   background: var(--bg-3);
   border: 1px solid var(--border-2);
@@ -253,10 +362,15 @@
   color: var(--text-2);
   font-size: 0.88rem; line-height: 1.7;
   margin-bottom: 16px;
+  transition: background 0.3s, border-color 0.3s, color 0.3s;
 }
+
 .info-box strong { color: var(--orange); font-size: 1.1rem; display: block; margin: 6px 0; }
 
-/* BUTTON */
+/* =========================================
+   BOUTON PAYER
+   ========================================= */
+
 .btn-pay {
   width: 100%; margin-top: 20px;
   padding: 16px; border-radius: 50px;
@@ -267,15 +381,27 @@
   box-shadow: 0 8px 28px var(--orange-glow);
   transition: all 0.3s;
 }
-.btn-pay:hover:not(:disabled) { transform: translateY(-3px); background: var(--orange-dark); box-shadow: 0 14px 36px var(--orange-glow); }
+
+.btn-pay:hover:not(:disabled) {
+  transform: translateY(-3px);
+  background: var(--orange-dark);
+  box-shadow: 0 14px 36px var(--orange-glow);
+}
+
 .btn-pay:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
 
-/* LOADING */
+/* =========================================
+   LOADING
+   ========================================= */
+
 .payment-loading {
   min-height: 100vh;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
   background: var(--bg); gap: 20px; color: var(--text-2);
+  transition: background 0.3s;
 }
+
 .spinner {
   width: 44px; height: 44px;
   border: 3px solid var(--border-2);
@@ -283,7 +409,12 @@
   border-radius: 50%;
   animation: spin2 0.8s linear infinite;
 }
+
 @keyframes spin2 { to { transform: rotate(360deg); } }
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
 
 @media (max-width: 900px) {
   .payment-grid { grid-template-columns: 1fr; }
